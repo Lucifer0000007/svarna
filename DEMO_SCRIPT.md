@@ -1,6 +1,6 @@
 # 60-second demo
 
-Open https://svarna-saboot.s3.ap-south-1.amazonaws.com/index.html on a phone (or the local build).
+Open https://svarna-saboot.vercel.app on a phone (or the local build).
 
 | time | do | say |
 |---|---|---|

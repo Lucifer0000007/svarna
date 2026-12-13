@@ -12,7 +12,7 @@ the phone's device key, and at audit or release compares a new photo and weight 
 
 The app never decides alone. Explanations come in English and Hindi, as text and read aloud.
 
-**Live demo:** https://svarna-saboot.s3.ap-south-1.amazonaws.com/index.html (see PROGRESS.md for whether it is deployed yet)
+**Live demo:** https://svarna-saboot.vercel.app
 → tap **Try the demo**.
 
 ## How it works
