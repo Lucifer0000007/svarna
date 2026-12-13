@@ -48,3 +48,28 @@ test('M5: signed record verifies, tamper breaks the signature, QR export exists'
   await page.getByTestId('tamper').click();
   await expect(page.getByText('✗ Signature invalid')).toBeVisible();
 });
+
+test('real flow: pledge by upload, re-scan same piece (Same) and another piece (Replaced)', async ({ page }) => {
+  const syn = 'test-data/synthetic/';
+  await page.goto('#/pledge');
+  await page.locator('input[type=file]').setInputFiles(syn + 'piece07_pairD_pledge.jpg');
+  await expect(page.getByText('✓ Card found')).toBeVisible({ timeout: 60_000 });
+  await page.getByLabel('Ornament').fill('Gold band');
+  await page.getByLabel(/Weight on the vault scale/).fill('5.40');
+  await page.getByRole('button', { name: 'Sign and save record' }).click();
+  await expect(page.getByText('✓ Signature valid')).toBeVisible({ timeout: 30_000 });
+  const recordUrl = page.url();
+
+  await page.getByRole('link', { name: 'Re-scan this piece' }).click();
+  await page.locator('input[type=file]').setInputFiles(syn + 'piece07_pairD_re2.jpg');
+  await page.getByLabel('Weight now (g)').fill('5.41');
+  await page.getByRole('button', { name: 'Compare with the record' }).click();
+  await expect(page.getByTestId('verdict')).toHaveAttribute('data-verdict', 'same', { timeout: 60_000 });
+
+  await page.goto(recordUrl);
+  await page.getByRole('link', { name: 'Re-scan this piece' }).click();
+  await page.locator('input[type=file]').setInputFiles(syn + 'piece08_pairD_re1.jpg');
+  await page.getByLabel('Weight now (g)').fill('5.40');
+  await page.getByRole('button', { name: 'Compare with the record' }).click();
+  await expect(page.getByTestId('verdict')).toHaveAttribute('data-verdict', 'replaced', { timeout: 60_000 });
+});

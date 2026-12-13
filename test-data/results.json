@@ -1,50 +1,50 @@
 {
- "T": 31,
- "D": 0.07,
+ "T": 24,
+ "D": 0.03,
  "rows": [
   {
    "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 297,
+   "inliers": 299,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 421
+   "ms": 414
   },
   {
    "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece01_pairA_re2.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 230,
-   "changed": 0.5037234531580399,
+   "inliers": 216,
+   "changed": 0.16620886821010147,
    "cardA": true,
    "cardB": true,
-   "ms": 171
+   "ms": 177
   },
   {
    "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece01_pairA_re3.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 250,
+   "inliers": 247,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 182
+   "ms": 161
   },
   {
    "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece01_pairA_altered.jpg",
    "truth": "altered",
    "look": false,
-   "inliers": 87,
-   "changed": 0.450124115105268,
+   "inliers": 90,
+   "changed": 0.34321962221595714,
    "cardA": true,
    "cardB": true,
-   "ms": 182
+   "ms": 167
   },
   {
    "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
@@ -55,7 +55,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 73
+   "ms": 82
   },
   {
    "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
@@ -66,387 +66,13 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 69
+   "ms": 68
   },
   {
    "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece02_pairA_re3.jpg",
    "truth": "different",
    "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 83
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 120
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 110
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 65
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 107
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 64
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 130
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 127
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 94
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 109
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 88
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 81
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 94
-  },
-  {
-   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 101
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 158,
-   "changed": 0.06542287020448508,
-   "cardA": true,
-   "cardB": true,
-   "ms": 152
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 69
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 135,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 159
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 11,
-   "changed": 0.33990239080743806,
-   "cardA": true,
-   "cardB": true,
-   "ms": 145
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 100
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re2.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re3.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 89
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 91
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 101
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 92
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 101
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 75
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 117
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 126
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 97
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 116
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 92
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 87
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 84
-  },
-  {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
    "inliers": 0,
    "changed": null,
    "cardA": true,
@@ -454,140 +80,8 @@
    "ms": 73
   },
   {
-   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 591,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 209
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 586,
-   "changed": 0.12996458386035922,
-   "cardA": true,
-   "cardB": true,
-   "ms": 194
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 488,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 192
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 481,
-   "changed": 0.07943334176574754,
-   "cardA": true,
-   "cardB": true,
-   "ms": 171
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 85
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 78
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 115
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re2.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 112
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re3.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 155
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 76
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 117
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -597,250 +91,8 @@
    "ms": 101
   },
   {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 105
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 134
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 87
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 169
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 131
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 112
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 106
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 107
-  },
-  {
-   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 5,
-   "changed": 1,
-   "cardA": true,
-   "cardB": true,
-   "ms": 238
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 821,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 237
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 851,
-   "changed": 0.002054868596560799,
-   "cardA": true,
-   "cardB": true,
-   "ms": 243
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 867,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 256
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 559,
-   "changed": 0.5806626049965752,
-   "cardA": true,
-   "cardB": true,
-   "ms": 279
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 120
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 102
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 106
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re2.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 125
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re3.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 118
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 76
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 152
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 111
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 124
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -850,30 +102,19 @@
    "ms": 141
   },
   {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 90
+   "ms": 73
   },
   {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 120
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -883,129 +124,8 @@
    "ms": 108
   },
   {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 117
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 95
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 90
-  },
-  {
-   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 100
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 89,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 198
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 74,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 199
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 110,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 211
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 49,
-   "changed": 0.4083102493074792,
-   "cardA": true,
-   "cardB": true,
-   "ms": 163
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 73
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 89
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 89
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -1015,96 +135,8 @@
    "ms": 94
   },
   {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 109
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re2.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 107
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re3.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 84
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 73
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 89
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 82
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 85
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 116
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -1114,194 +146,7 @@
    "ms": 100
   },
   {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 85
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 88
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 94
-  },
-  {
-   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 105
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 493,
-   "changed": 0.007717303005686434,
-   "cardA": true,
-   "cardB": true,
-   "ms": 209
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 552,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 213
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 588,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 215
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 438,
-   "changed": 0.17140536149471974,
-   "cardA": true,
-   "cardB": true,
-   "ms": 200
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 92
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 91
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 118
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 118
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 85
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re2.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 103
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re3.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 88
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 117
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1312,7 +157,7 @@
    "ms": 133
   },
   {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1320,10 +165,10 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 107
+   "ms": 73
   },
   {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece11_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1331,209 +176,11 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 120
+   "ms": 115
   },
   {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 115
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 96
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 115
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 90
-  },
-  {
-   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 101
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 143,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 200
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 163,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 187
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 171,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 188
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 34,
-   "changed": 0.416268429079817,
-   "cardA": true,
-   "cardB": true,
-   "ms": 209
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 90
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 99
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 122
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 110
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 92
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 91
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 87
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re2.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 70
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re3.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 88
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -1543,40 +190,7 @@
    "ms": 83
   },
   {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 67
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 95
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 91
-  },
-  {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece13_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1584,10 +198,10 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 79
+   "ms": 94
   },
   {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece14_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1595,11 +209,110 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 75
+   "ms": 93
   },
   {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 87
+  },
+  {
+   "a": "/test-data/synthetic/piece01_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 84
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 146,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 178
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 111,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 164
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 130,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 155
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 11,
+   "changed": 0.2408284023668639,
+   "cardA": true,
+   "cardB": true,
+   "ms": 166
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 91
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re2.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 91
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re3.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 92
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -1609,63 +322,52 @@
    "ms": 77
   },
   {
-   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 72
+   "ms": 125
   },
   {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 65
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 109
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 116
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 290,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 182
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 126,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 198
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 210,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 178
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 149,
-   "changed": 0.24618703965478758,
-   "cardA": true,
-   "cardB": true,
-   "ms": 159
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -1675,95 +377,7 @@
    "ms": 110
   },
   {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 107
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 121
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 132
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 81
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 92
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 81
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re2.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 113
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re3.jpg",
-   "truth": "different",
-   "look": true,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 108
-  },
-  {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1771,10 +385,10 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 167
+   "ms": 140
   },
   {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1782,10 +396,10 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 81
+   "ms": 91
   },
   {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece11_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1796,7 +410,7 @@
    "ms": 112
   },
   {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
    "b": "/test-data/synthetic/piece12_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1804,11 +418,220 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
+   "ms": 84
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 94
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 93
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 73
+  },
+  {
+   "a": "/test-data/synthetic/piece02_pairA_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 89
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 584,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 183
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 588,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 187
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 496,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 199
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 474,
+   "changed": 0.05024202381372999,
+   "cardA": true,
+   "cardB": true,
+   "ms": 208
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 89
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 74
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 129
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re2.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 146
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re3.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
    "ms": 113
   },
   {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 70
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 99
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 76
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 94
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 127
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 100
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -1818,8 +641,1042 @@
    "ms": 120
   },
   {
-   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 95
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 103
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
    "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 80
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 92
+  },
+  {
+   "a": "/test-data/synthetic/piece03_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 119
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 820,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 268
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 836,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 257
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 838,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 253
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 570,
+   "changed": 0.1518427780144866,
+   "cardA": true,
+   "cardB": true,
+   "ms": 280
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 119
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 92
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 119
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re2.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 160
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re3.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 100
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 93
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 124
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 98
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 116
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 147
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 118
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 168
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 114
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 139
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 110
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 109
+  },
+  {
+   "a": "/test-data/synthetic/piece04_pairB_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 127
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 97,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 199
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 72,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 204
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 108,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 204
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 40,
+   "changed": 0.24327784891165172,
+   "cardA": true,
+   "cardB": true,
+   "ms": 187
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 83
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 80
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 98
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 114
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 104
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re2.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 103
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re3.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 105
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 90
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 106
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 106
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 94
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 112
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 89
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 88
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 84
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 67
+  },
+  {
+   "a": "/test-data/synthetic/piece05_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 91
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 461,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 246
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 520,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 259
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 520,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 225
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 410,
+   "changed": 0.07044656297039639,
+   "cardA": true,
+   "cardB": true,
+   "ms": 223
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 95
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 87
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 111
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 121
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 90
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re2.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 87
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re3.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 73
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 78
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 112
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 131
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 95
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 172
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 106
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 101
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 104
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 98
+  },
+  {
+   "a": "/test-data/synthetic/piece06_pairC_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 133
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 142,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 207
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 163,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 190
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 171,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 159
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 36,
+   "changed": 0.17611472103965942,
+   "cardA": true,
+   "cardB": true,
+   "ms": 182
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 99
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 93
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 127
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 117
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 85
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 123
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 94
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re2.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 92
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re3.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 107
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 118
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 97
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 130
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 91
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 70
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 74
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 79
+  },
+  {
+   "a": "/test-data/synthetic/piece07_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 96
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 281,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 175
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 122,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 171
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 195,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 238
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 139,
+   "changed": 0.15536217046327105,
+   "cardA": true,
+   "cardB": true,
+   "ms": 179
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 99
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -1830,6 +1687,149 @@
   },
   {
    "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 124
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 142
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 95
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 124
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 103
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re2.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 107
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re3.jpg",
+   "truth": "different",
+   "look": true,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 101
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 109
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 101
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 133
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 127
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 113
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 92
+  },
+  {
+   "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
    "b": "/test-data/synthetic/piece15_re1.jpg",
    "truth": "different",
    "look": false,
@@ -1837,7 +1837,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 76
+   "ms": 91
   },
   {
    "a": "/test-data/synthetic/piece08_pairD_pledge.jpg",
@@ -1848,36 +1848,25 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 110
+   "ms": 122
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 789,
+   "inliers": 792,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 198
+   "ms": 293
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece09_pairE_re2.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 722,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 222
-  },
-  {
-   "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 715,
+   "inliers": 713,
    "changed": 0,
    "cardA": true,
    "cardB": true,
@@ -1885,14 +1874,25 @@
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 699,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 264
+  },
+  {
+   "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece09_pairE_altered.jpg",
    "truth": "altered",
    "look": false,
-   "inliers": 387,
-   "changed": 0.3544177422805391,
+   "inliers": 376,
+   "changed": 0.19274540920426209,
    "cardA": true,
    "cardB": true,
-   "ms": 275
+   "ms": 249
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1914,7 +1914,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 117
+   "ms": 102
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1925,7 +1925,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 155
+   "ms": 147
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1936,7 +1936,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 237
+   "ms": 216
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1947,7 +1947,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 107
+   "ms": 104
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1958,7 +1958,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 156
+   "ms": 130
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1969,7 +1969,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 110
+   "ms": 104
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1980,7 +1980,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 129
+   "ms": 121
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -1991,7 +1991,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 142
+   "ms": 107
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2002,7 +2002,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 137
+   "ms": 111
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2013,7 +2013,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 119
+   "ms": 106
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2024,7 +2024,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 138
+   "ms": 160
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2035,7 +2035,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 103
+   "ms": 107
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2046,7 +2046,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 101
+   "ms": 133
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2057,7 +2057,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 84
+   "ms": 106
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2068,7 +2068,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 80
+   "ms": 103
   },
   {
    "a": "/test-data/synthetic/piece09_pairE_pledge.jpg",
@@ -2079,51 +2079,51 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 111
+   "ms": 133
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 261,
+   "inliers": 262,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 172
+   "ms": 209
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece10_pairE_re2.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 314,
+   "inliers": 307,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 154
+   "ms": 217
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece10_pairE_re3.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 233,
-   "changed": 0.032964158018662246,
+   "inliers": 228,
+   "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 172
+   "ms": 207
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece10_pairE_altered.jpg",
    "truth": "altered",
    "look": false,
-   "inliers": 54,
-   "changed": 0.5835004796372198,
+   "inliers": 46,
+   "changed": 0.435758646230984,
    "cardA": true,
    "cardB": true,
-   "ms": 168
+   "ms": 206
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2134,7 +2134,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 106
+   "ms": 128
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2145,7 +2145,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 72
+   "ms": 94
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2156,7 +2156,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 95
+   "ms": 131
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2167,7 +2167,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 135
+   "ms": 151
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2189,7 +2189,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 98
+   "ms": 113
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2200,7 +2200,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 78
+   "ms": 88
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2211,7 +2211,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 103
+   "ms": 106
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2222,7 +2222,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 139
+   "ms": 132
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2233,7 +2233,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 95
+   "ms": 111
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2244,7 +2244,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 166
+   "ms": 162
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
@@ -2255,55 +2255,11 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 104
+   "ms": 99
   },
   {
    "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 115
-  },
-  {
-   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 84
-  },
-  {
-   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 71
-  },
-  {
-   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 83
-  },
-  {
-   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -2313,52 +2269,19 @@
    "ms": 92
   },
   {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "same",
+   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
    "look": false,
-   "inliers": 579,
-   "changed": 0,
+   "inliers": 0,
+   "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 211
+   "ms": 111
   },
   {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 523,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 252
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 504,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 240
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 493,
-   "changed": 0.23749632244777877,
-   "cardA": true,
-   "cardB": true,
-   "ms": 206
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -2368,8 +2291,8 @@
    "ms": 86
   },
   {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -2379,139 +2302,7 @@
    "ms": 89
   },
   {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 132
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 114
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 90
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 106
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 82
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 114
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 116
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 112
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 100
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 80
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 77
-  },
-  {
-   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "a": "/test-data/synthetic/piece10_pairE_pledge.jpg",
    "b": "/test-data/synthetic/piece16_re1.jpg",
    "truth": "different",
    "look": false,
@@ -2522,48 +2313,257 @@
    "ms": 105
   },
   {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 580,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 257
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 519,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 252
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 497,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 219
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 499,
+   "changed": 0.094255811123281,
+   "cardA": true,
+   "cardB": true,
+   "ms": 237
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 96
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 110
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 167
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 143
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 77
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 124
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 89
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 135
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 159
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 118
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 103
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 96
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 90
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 79
+  },
+  {
+   "a": "/test-data/synthetic/piece11_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 141
+  },
+  {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
    "b": "/test-data/synthetic/piece12_re1.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 462,
+   "inliers": 417,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 180
+   "ms": 209
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
    "b": "/test-data/synthetic/piece12_re2.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 555,
+   "inliers": 525,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 188
+   "ms": 219
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
    "b": "/test-data/synthetic/piece12_re3.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 537,
+   "inliers": 505,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 195
+   "ms": 243
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
    "b": "/test-data/synthetic/piece12_altered.jpg",
    "truth": "altered",
    "look": false,
-   "inliers": 337,
-   "changed": 0.41271238665375476,
+   "inliers": 283,
+   "changed": 0.20001329212773736,
    "cardA": true,
    "cardB": true,
-   "ms": 188
+   "ms": 205
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2574,7 +2574,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 98
+   "ms": 140
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2585,7 +2585,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 80
+   "ms": 119
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2596,7 +2596,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 95
+   "ms": 130
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2607,7 +2607,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 106
+   "ms": 136
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2618,7 +2618,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 81
+   "ms": 90
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2629,7 +2629,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 118
+   "ms": 113
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2640,7 +2640,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 76
+   "ms": 107
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2651,7 +2651,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 93
+   "ms": 137
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2662,7 +2662,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 117
+   "ms": 170
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2673,7 +2673,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 88
+   "ms": 107
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2684,7 +2684,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 110
+   "ms": 126
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2695,7 +2695,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 94
+   "ms": 110
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2706,7 +2706,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 77
+   "ms": 92
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2717,7 +2717,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 75
+   "ms": 98
   },
   {
    "a": "/test-data/synthetic/piece12_pledge.jpg",
@@ -2728,29 +2728,29 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 88
+   "ms": 128
   },
   {
    "a": "/test-data/synthetic/piece13_pledge.jpg",
    "b": "/test-data/synthetic/piece13_re1.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 363,
+   "inliers": 360,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 164
+   "ms": 215
   },
   {
    "a": "/test-data/synthetic/piece13_pledge.jpg",
    "b": "/test-data/synthetic/piece13_re2.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 315,
+   "inliers": 313,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 172
+   "ms": 216
   },
   {
    "a": "/test-data/synthetic/piece13_pledge.jpg",
@@ -2761,550 +2761,22 @@
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 175
+   "ms": 182
   },
   {
    "a": "/test-data/synthetic/piece13_pledge.jpg",
    "b": "/test-data/synthetic/piece13_altered.jpg",
    "truth": "altered",
    "look": false,
-   "inliers": 229,
-   "changed": 0.08934778163974648,
+   "inliers": 232,
+   "changed": 0.036611700039261875,
    "cardA": true,
    "cardB": true,
-   "ms": 168
+   "ms": 216
   },
   {
    "a": "/test-data/synthetic/piece13_pledge.jpg",
    "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 84
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 84
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 92
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 109
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 70
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 98
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 76
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 103
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 79
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 102
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 94
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 81
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 73
-  },
-  {
-   "a": "/test-data/synthetic/piece13_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 93
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 172,
-   "changed": 0.19823906083244397,
-   "cardA": true,
-   "cardB": true,
-   "ms": 164
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 136,
-   "changed": 0.1823639274279616,
-   "cardA": true,
-   "cardB": true,
-   "ms": 150
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 109,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 170
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece14_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 44,
-   "changed": 0.20944503735325506,
-   "cardA": true,
-   "cardB": true,
-   "ms": 182
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 95
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 70
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 103
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 66
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 129
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 98
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 121
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 67
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 109
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece12_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 94
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 85
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 73
-  },
-  {
-   "a": "/test-data/synthetic/piece14_pledge.jpg",
-   "b": "/test-data/synthetic/piece16_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 81
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re1.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 129,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 157
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re2.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 133,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 163
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_re3.jpg",
-   "truth": "same",
-   "look": false,
-   "inliers": 109,
-   "changed": 0,
-   "cardA": true,
-   "cardB": true,
-   "ms": 179
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece15_altered.jpg",
-   "truth": "altered",
-   "look": false,
-   "inliers": 86,
-   "changed": 0.5599933155080213,
-   "cardA": true,
-   "cardB": true,
-   "ms": 148
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 68
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 72
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 86
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 92
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 65
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 94
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 69
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 82
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 107
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 84
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece11_re1.jpg",
    "truth": "different",
    "look": false,
    "inliers": 0,
@@ -3314,7 +2786,117 @@
    "ms": 90
   },
   {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 104
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 117
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 129
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 84
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 120
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 93
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 89
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 111
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 101
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 147
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
    "b": "/test-data/synthetic/piece12_re1.jpg",
    "truth": "different",
    "look": false,
@@ -3322,21 +2904,10 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 72
+   "ms": 96
   },
   {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
-   "b": "/test-data/synthetic/piece13_re1.jpg",
-   "truth": "different",
-   "look": false,
-   "inliers": 0,
-   "changed": null,
-   "cardA": true,
-   "cardB": true,
-   "ms": 76
-  },
-  {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
    "b": "/test-data/synthetic/piece14_re1.jpg",
    "truth": "different",
    "look": false,
@@ -3344,10 +2915,21 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 88
+   "ms": 94
   },
   {
-   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 95
+  },
+  {
+   "a": "/test-data/synthetic/piece13_pledge.jpg",
    "b": "/test-data/synthetic/piece16_re1.jpg",
    "truth": "different",
    "look": false,
@@ -3358,11 +2940,429 @@
    "ms": 104
   },
   {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 168,
+   "changed": 0.045982447842766304,
+   "cardA": true,
+   "cardB": true,
+   "ms": 160
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 136,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 166
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 87,
+   "changed": 0.030088761847449977,
+   "cardA": true,
+   "cardB": true,
+   "ms": 193
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 30,
+   "changed": 0.08543217698928138,
+   "cardA": true,
+   "cardB": true,
+   "ms": 181
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 99
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 78
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 101
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 160
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 82
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 101
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 76
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 99
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 153
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 68
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 105
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 97
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 89
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 86
+  },
+  {
+   "a": "/test-data/synthetic/piece14_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 89
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re1.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 126,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 175
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re2.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 130,
+   "changed": 0,
+   "cardA": true,
+   "cardB": true,
+   "ms": 196
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_re3.jpg",
+   "truth": "same",
+   "look": false,
+   "inliers": 106,
+   "changed": 0.6352852241670058,
+   "cardA": true,
+   "cardB": true,
+   "ms": 197
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece15_altered.jpg",
+   "truth": "altered",
+   "look": false,
+   "inliers": 90,
+   "changed": 0.16511231448054553,
+   "cardA": true,
+   "cardB": true,
+   "ms": 195
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece01_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 103
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece02_pairA_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 73
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece03_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 78
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece04_pairB_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 77
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece05_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 67
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece06_pairC_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 79
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece07_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 71
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece08_pairD_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 87
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece09_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 98
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece10_pairE_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 77
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece11_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 86
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece12_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 75
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece13_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 76
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece14_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 90
+  },
+  {
+   "a": "/test-data/synthetic/piece15_pledge.jpg",
+   "b": "/test-data/synthetic/piece16_re1.jpg",
+   "truth": "different",
+   "look": false,
+   "inliers": 0,
+   "changed": null,
+   "cardA": true,
+   "cardB": true,
+   "ms": 85
+  },
+  {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
    "b": "/test-data/synthetic/piece16_re1.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 416,
+   "inliers": 412,
    "changed": 0,
    "cardA": true,
    "cardB": true,
@@ -3373,33 +3373,33 @@
    "b": "/test-data/synthetic/piece16_re2.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 391,
+   "inliers": 386,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 210
+   "ms": 214
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
    "b": "/test-data/synthetic/piece16_re3.jpg",
    "truth": "same",
    "look": false,
-   "inliers": 148,
+   "inliers": 146,
    "changed": 0,
    "cardA": true,
    "cardB": true,
-   "ms": 167
+   "ms": 181
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
    "b": "/test-data/synthetic/piece16_altered.jpg",
    "truth": "altered",
    "look": false,
-   "inliers": 138,
-   "changed": 0.3732296950135037,
+   "inliers": 137,
+   "changed": 0.27444780064187274,
    "cardA": true,
    "cardB": true,
-   "ms": 173
+   "ms": 167
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3410,7 +3410,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 97
+   "ms": 94
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3421,7 +3421,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 81
+   "ms": 89
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3432,7 +3432,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 118
+   "ms": 117
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3454,7 +3454,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 74
+   "ms": 82
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3465,7 +3465,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 109
+   "ms": 105
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3476,7 +3476,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 79
+   "ms": 88
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3487,7 +3487,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 99
+   "ms": 86
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3498,7 +3498,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 110
+   "ms": 118
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3509,7 +3509,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 81
+   "ms": 93
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3520,7 +3520,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 112
+   "ms": 118
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3531,7 +3531,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 92
+   "ms": 88
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3542,7 +3542,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 89
+   "ms": 110
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3553,7 +3553,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 77
+   "ms": 94
   },
   {
    "a": "/test-data/synthetic/piece16_pledge.jpg",
@@ -3564,7 +3564,7 @@
    "changed": null,
    "cardA": true,
    "cardB": true,
-   "ms": 76
+   "ms": 87
   }
  ]
 }

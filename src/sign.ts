@@ -34,11 +34,15 @@ export async function signRecord(body: PledgeBody, image: string): Promise<Pledg
   return { body, image, sig: toB64(sig), pub: toB64(pub) };
 }
 
-export type Check = { ok: true } | { ok: false; why: 'image-changed' | 'signature-invalid' };
+export type Check = { ok: true } | { ok: false; why: 'image-changed' | 'signature-invalid' | 'other-device' };
 
-/** Verify on open: the image must still hash to what was signed, and the signature must hold for the stored body. */
+/** Verify on open: the image must still hash to what was signed, the signer must be this phone's key, and the signature
+ * must hold for the stored body. (A record exported to another phone needs that phone to trust this key: later work.) */
 export async function verifyRecord(r: PledgeRecord): Promise<Check> {
   if ((await sha256Hex(r.image)) !== r.body.imageSha256) return { ok: false, why: 'image-changed' };
+  // the key in the record must be this phone's key: otherwise someone could re-sign an edited record with their own key
+  const mine = toB64(await subtle().exportKey('raw', (await deviceKey()).publicKey));
+  if (r.pub !== mine) return { ok: false, why: 'other-device' };
   try {
     const pub = await subtle().importKey('raw', fromB64(r.pub), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
     const ok = await subtle().verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, fromB64(r.sig), enc.encode(canonical(r.body)));

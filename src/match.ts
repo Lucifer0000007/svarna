@@ -10,7 +10,7 @@ export interface Compare {
   goodMatches: number;
   keypointsA: number;
   keypointsB: number;
-  /** Share of the pledged ornament's area that differs after alignment (0..1); null when the photos could not be aligned. */
+  /** Share of the area around the ornament that differs after alignment (0..1); null when the photos could not be aligned. */
   changedFraction: number | null;
   /** Ornament bounding box in mm (pledge, re-scan). */
   sizeA: { w: number; h: number };
@@ -143,6 +143,28 @@ function differ(cv: CV, A: CV, B: CV, mA: CV, mB: CV, H: CV, wantCanvas: boolean
   };
   const la = lab(A);
   const lb = lab(warped);
+  // cancel a global change of exposure or white balance: map each Lab channel of the re-scan to the pledge's mean and
+  // spread, measured over each photo's own ornament (an over-exposed re-scan otherwise reads as "changed" everywhere)
+  const ca = new cv.MatVector();
+  const cb = new cv.MatVector();
+  cv.split(la, ca);
+  cv.split(lb, cb);
+  const outB = new cv.MatVector();
+  for (let i = 0; i < 3; i++) {
+    const a = ca.get(i);
+    const b = cb.get(i);
+    const ma = new cv.Mat(); const sa = new cv.Mat(); const mb = new cv.Mat(); const sb = new cv.Mat();
+    cv.meanStdDev(a, ma, sa, mA);
+    cv.meanStdDev(b, mb, sb, wmB);
+    const k = sb.data64F[0] > 1 ? sa.data64F[0] / sb.data64F[0] : 1;
+    const g = Math.min(2, Math.max(0.5, k));
+    const nb = new cv.Mat();
+    b.convertTo(nb, -1, g, ma.data64F[0] - g * mb.data64F[0]);
+    outB.push_back(nb);
+    for (const x of [a, b, ma, sa, mb, sb, nb]) x.delete();
+  }
+  cv.merge(outB, lb);
+  ca.delete(); cb.delete(); outB.delete();
   const d = new cv.Mat();
   cv.absdiff(la, lb, d);
   const ch = new cv.MatVector();
@@ -155,7 +177,8 @@ function differ(cv: CV, A: CV, B: CV, mA: CV, mB: CV, H: CV, wantCanvas: boolean
   const k = cv.getStructuringElement(cv.MORPH_ELLIPSE, new cv.Size(9, 9));
   cv.morphologyEx(bin, bin, cv.MORPH_OPEN, k);
   cv.bitwise_and(bin, roi, bin);
-  const area = Math.max(cv.countNonZero(mA), 1);
+  // share of the ornament's neighbourhood (not of its own pixels: a thin chain has almost none)
+  const area = Math.max(cv.countNonZero(roi), 1);
   const fraction = Math.min(1, cv.countNonZero(bin) / area);
   let canvas: HTMLCanvasElement | null = null;
   if (wantCanvas) {

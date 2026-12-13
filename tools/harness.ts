@@ -55,6 +55,39 @@ function cutout(img: HTMLImageElement): HTMLCanvasElement {
   return c;
 }
 
+/** Keep only the main piece(s): drop alpha blobs smaller than 15 % of the largest (reflections, specks of background). */
+async function keepMain(c: HTMLCanvasElement): Promise<HTMLCanvasElement> {
+  const cv = await loadCv('/vendor/opencv.js');
+  const m = cv.imread(c);
+  const ch = new cv.MatVector();
+  cv.split(m, ch);
+  const alpha = ch.get(3);
+  const bin = new cv.Mat();
+  cv.threshold(alpha, bin, 128, 255, cv.THRESH_BINARY);
+  const cs = new cv.MatVector();
+  const hier = new cv.Mat();
+  cv.findContours(bin, cs, hier, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+  let big = 0;
+  for (let i = 0; i < cs.size(); i++) { const ci = cs.get(i); big = Math.max(big, cv.contourArea(ci)); ci.delete(); }
+  const keep = cv.Mat.zeros(bin.rows, bin.cols, cv.CV_8UC1);
+  for (let i = 0; i < cs.size(); i++) {
+    const ci = cs.get(i);
+    if (cv.contourArea(ci) >= 0.15 * big) cv.drawContours(keep, cs, i, new cv.Scalar(255), -1);
+    ci.delete();
+  }
+  const k = cv.getStructuringElement(cv.MORPH_ELLIPSE, new cv.Size(5, 5));
+  cv.dilate(keep, keep, k);
+  cv.bitwise_and(alpha, keep, alpha);
+  const parts = new cv.MatVector();
+  for (let i = 0; i < 3; i++) { const p = ch.get(i); parts.push_back(p); p.delete(); }
+  parts.push_back(alpha);
+  cv.merge(parts, m);
+  const out = document.createElement('canvas');
+  cv.imshow(out, m);
+  for (const x of [m, ch, alpha, bin, cs, hier, keep, k, parts]) x.delete();
+  return out;
+}
+
 interface Place { dxMm: number; dyMm: number; rot: number; alter?: boolean }
 
 /** The card with the piece placed in its area (centre + offset, rotated). `alter` paints over a part (a missing stone). */
@@ -136,7 +169,7 @@ export interface GenItem { name: string; jpeg: string }
 /** For one source photo: a pledge shot, `n` re-shots of the same piece (moved a little on the card, new camera), one altered re-shot. */
 export async function genPiece(file: string, seed: number, n = 3): Promise<GenItem[]> {
   const r = rng(seed);
-  const piece = cutout(await loadImage('/test-data/source/' + file));
+  const piece = await keepMain(cutout(await loadImage('/test-data/source/' + file)));
   const base = file.replace(/\.\w+$/, '');
   const out: GenItem[] = [];
   const shot = async (name: string, pl: Place, hard: number) => out.push({ name: `${base}_${name}.jpg`, jpeg: (await photograph(await placed(piece, pl, r), r, hard)).toDataURL('image/jpeg', 0.9) });

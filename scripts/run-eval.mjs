@@ -79,9 +79,12 @@ let bestD = { D: 0.1, bal: -1 };
 for (let D = 0.02; D <= 0.6; D += 0.01) {
   const a = cnt(alt, (r) => r.inliers >= T && fr(r) >= D) / alt.length;
   const s = cnt(same, (r) => fr(r) < D) / same.length;
-  if ((a + s) / 2 > bestD.bal + 1e-9) bestD = { D: Math.round(D * 100) / 100, bal: (a + s) / 2 };
+  const bal = (a + s) / 2;
+  if (bal > bestD.bal + 1e-9) bestD = { D, bal, lo: D, hi: D };
+  else if (Math.abs(bal - bestD.bal) < 1e-9) bestD.hi = D;
 }
-const D = bestD.D;
+// ties: take the middle of the best range, not its edge
+const D = Math.round(((bestD.lo + bestD.hi) / 2) * 100) / 100;
 const altCaught = cnt(alt, (r) => r.inliers >= T && fr(r) >= D);
 const altAsReplaced = cnt(alt, (r) => r.inliers < T);
 const sameAsChanged = cnt(same, (r) => r.inliers >= T && fr(r) >= D);

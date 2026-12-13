@@ -32,7 +32,7 @@ The app never decides alone. Explanations come in English and Hindi, as text and
 npm install
 npm run dev            # http://localhost:5174
 npm run build          # dist/ (+ dist/sw.js)
-npx playwright test    # 5 e2e checks on a Pixel 7 viewport (builds must exist: npm run build first)
+npx playwright test    # 6 e2e checks on a Pixel 7 viewport (builds must exist: npm run build first)
 node scripts/run-eval.mjs [--regen]   # M3: synthetic test set + the table below
 bash scripts/deploy.sh # see DEPLOY.md
 ```
@@ -40,27 +40,27 @@ bash scripts/deploy.sh # see DEPLOY.md
 ## Measured (M3)
 Numbers below are copied from `test-data/RESULTS.md`, written by `node scripts/run-eval.mjs`.
 
-### Measured: synthetic test set (run 2026-12-13 21:18 UTC)
+### Measured: synthetic test set (run 2026-12-13 21:32 UTC)
 
 Data: 16 free-licence Commons photos (test-data/CREDITS.md), each placed on the printed card and
 "photographed" by scripts/run-eval.mjs with random perspective, rotation, scale, lighting, blur and noise
 (**synthetic, not real vault photos**). Pieces: 16; photos: 80; pairs: 324.
 Card found in 80 of 80 photos.
 
-Same piece vs different piece (score = RANSAC inliers, threshold **31**):
+Same piece vs different piece (score = RANSAC inliers, threshold **24**):
 
 | truth \ predicted | same | different | N |
 |---|---|---|---|
-| same piece (re-shot) | 47 | 1 | 48 |
+| same piece (re-shot) | 48 | 0 | 48 |
 | different piece | 0 | 260 | 260 |
 | of which look-alike pairs | 0 | 30 | 30 |
 
-Inliers, same pairs: min 0, median 297, max 867. Different pairs: min 0, median 0, max 5. Look-alike pairs: min 0, median 0, max 0.
+Inliers, same pairs: min 72, median 299, max 838. Different pairs: min 0, median 0, max 0. Look-alike pairs: min 0, median 0, max 0.
 
-Altered piece (a fifth painted over), threshold on the changed area **0.07**: flagged Changed 15 of 16, flagged
+Altered piece (a fifth painted over), threshold on the changed area **0.03**: flagged Changed 15 of 16, flagged
 Replaced 1 of 16; unaltered re-shots wrongly flagged Changed: 4 of 48.
 
-Matching time per pair in desktop Chromium: median 103 ms (a phone will be slower; not measured).
+Matching time per pair in desktop Chromium: median 107 ms (a phone will be slower; not measured).
 
 Caveat: re-shots of the same source photo are an easy case (same lighting and pose of the piece itself). The look-alike
 rows are the meaningful ones. None of this is evidence about real vault photos.
@@ -68,9 +68,11 @@ rows are the meaningful ones. None of this is evidence about real vault photos.
 What this does and does not show:
 - **All of it is synthetic.** 16 Commons photos, each pasted on a rendered card and "re-photographed" by a simulator.
   No real vault photo, real phone camera or real jewellery was used.
-- The thresholds (31 inliers, 7 % changed area) were chosen on this same data, so these are in-sample numbers.
+- The thresholds (24 inliers, 3 % changed area) were chosen on this same data, so these are in-sample numbers.
 - "Look-alike" pairs here are two *different photos* of two similar pieces, so their surfaces, lighting and pose differ
-  and they score 0 inliers. Two real factory-identical pieces would be far harder; see the limits below.
+  and they score 0 inliers. Same-piece pairs score 72 or more, so the gap is wide on this data; it will not be on real photos.
+- Change detection is the weak part: 4 of 48 unaltered re-shots were flagged Changed (strong lighting changes), so on
+  real photos expect over-flagging, which sends more pieces to the appraiser, not fewer. Two real factory-identical pieces would be far harder; see the limits below.
 
 ## Honest limits (also on the app's About screen)
 - It does not test purity: a plated replica of the same design and weight needs the appraiser's tests.
@@ -78,8 +80,10 @@ What this does and does not show:
 - Accuracy is measured on synthetic data only.
 - The device key is a browser key: it shows the record was not edited on this phone, not who held the phone.
 - Not verified on a phone yet: camera capture on Android/iOS, Hindi speech on Chrome Android, matching speed on a phone.
+- Records verify only on the phone that signed them (the record's key must be this phone's key). Checking a record on
+  another phone needs a trusted list of branch device keys: later work.
 
 ## Credits
 Test and demo photos: Wikimedia Commons, CC BY-SA 3.0 / 4.0, authors listed in `test-data/CREDITS.md`. The demo ring
-is "Black Opal Ring with Diamond" and its look-alike "Opal Ring", both by Danmekis (CC BY-SA 3.0). Signing, IndexedDB and
+is "Black Opal Ring with Diamond" and the swapped one "Opal Ring", both by Danmekis (CC BY-SA 3.0). Signing, IndexedDB and
 service-worker code adapted from the team's earlier `saboot-clean` prototype.

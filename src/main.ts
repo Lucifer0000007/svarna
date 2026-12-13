@@ -49,7 +49,7 @@ const toJpeg = (c: HTMLCanvasElement) => c.toDataURL('image/jpeg', 0.88);
 // ---------- capture: camera with a frame guide, file upload as fallback ----------
 function capture(onPhoto: (img: HTMLCanvasElement | HTMLImageElement) => void): HTMLElement {
   const box = h('div', { class: 'capture' });
-  const file = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'file', 'aria-label': 'Choose a photo' }) as HTMLInputElement;
+  const file = h('input', { type: 'file', accept: 'image/*', class: 'file', 'aria-label': 'Choose a photo' }) as HTMLInputElement;
   file.addEventListener('change', async () => {
     const f = file.files?.[0];
     if (!f) return;
@@ -187,7 +187,9 @@ async function recordView(id: string) {
   const check = await verifyRecord(r);
   const badge = check.ok
     ? h('p', { class: 'ok', role: 'status' }, '✓ Signature valid: this record has not been edited since it was signed.')
-    : h('p', { class: 'bad', role: 'alert' }, '✗ Signature invalid: this record was changed after signing (' + (check.why === 'image-changed' ? 'the photo' : 'its details') + '). Do not rely on it; send to the appraiser.');
+    : h('p', { class: 'bad', role: 'alert' }, check.why === 'other-device'
+      ? '✗ Not signed by this phone’s key: the record may have been replaced. Do not rely on it; send to the appraiser.'
+      : '✗ Signature invalid: this record was changed after signing (' + (check.why === 'image-changed' ? 'the photo' : 'its details') + '). Do not rely on it; send to the appraiser.');
   const qrText = JSON.stringify({ t: 'svarna-saboot/1', ...r.body, sig: r.sig, pub: r.pub });
   const qr = encode(qrText, { ecc: 'L', border: 2 });
   let d = '';
@@ -328,7 +330,7 @@ async function demo(which: '' | 'same' | 'swapped' | 'changed' = '') {
     if (!s) return;
     screen('Result', busy('Preparing the re-scan photo…'));
     const { rect } = await prepare(await loadImage('./demo/' + s.file));
-    const note = which === 'same' ? 'Demo: the vault packet holds the original ring.' : which === 'swapped' ? 'Demo: an insider swapped in a look-alike ring.' : 'Demo: part of the ring was altered.';
+    const note = which === 'same' ? 'Demo: the vault packet holds the original ring.' : which === 'swapped' ? 'Demo: an insider swapped in a different ring.' : 'Demo: part of the ring was altered.';
     runCompare(rec, rect.canvas, s.weightG, note + ` (Synthetic demo photos: ${spec.source}.)`, true);
   };
   if (which) return run(which);
