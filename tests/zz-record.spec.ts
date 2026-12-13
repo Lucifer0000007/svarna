@@ -1,0 +1,28 @@
+import { test } from '@playwright/test';
+test.skip(!process.env.RECORD, 'only when RECORD=1');
+test.use({ video: { mode: 'on', size: { width: 412, height: 915 } } });
+test('demo recording', async ({ page }) => {
+  const pause = (ms: number) => page.waitForTimeout(ms);
+  await page.goto('');
+  await pause(3500);
+  await page.getByRole('link', { name: /Try the demo/ }).click();
+  await page.getByTestId('demo-same').waitFor({ timeout: 60000 });
+  await pause(4000);
+  await page.getByTestId('demo-same').click();
+  await page.getByTestId('verdict').waitFor({ timeout: 60000 });
+  await pause(5000);
+  await page.mouse.wheel(0, 900); await pause(3000);
+  await page.getByRole('link', { name: /Try another photo/ }).click();
+  await page.getByTestId('demo-swapped').click();
+  await page.locator('[data-verdict="replaced"]').waitFor({ timeout: 60000 });
+  await pause(5000);
+  await page.mouse.wheel(0, 900); await pause(4000);
+  await page.getByRole('link', { name: /Try another photo/ }).click();
+  await page.getByTestId('demo-changed').click();
+  await page.locator('[data-verdict="changed"]').waitFor({ timeout: 60000 });
+  await pause(3000);
+  await page.mouse.wheel(0, 500); await pause(4000);
+  await page.goto('#/about');
+  await pause(3000);
+  await page.mouse.wheel(0, 700); await pause(4000);
+});
