@@ -1,0 +1,8 @@
+test-data/
+docs/
+test-results/
+playwright-report/
+.cache/
+dist/
+node_modules/
+public/vendor/
