@@ -1,0 +1,365 @@
+import './style.css';
+import { encode } from 'uqr';
+import { cardSvg, rectify } from './card';
+import { CONFIG } from './config';
+import { loadCv } from './cv';
+import { explain, type Lang, speak } from './explain';
+import { compare } from './match';
+import { sha256Hex, signRecord, verifyRecord } from './sign';
+import { deleteRecord, getRecord, listRecords, type PledgeRecord, putRecord } from './store';
+import { decide, type Verdict } from './verdict';
+
+// ---------- tiny DOM helpers ----------
+type Child = Node | string | null | false | undefined;
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, unknown> = {}, ...kids: Child[]): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v as EventListener);
+    else if (k === 'class') el.className = String(v);
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const c of kids) if (c) el.append(c);
+  return el;
+}
+const app = document.getElementById('app') as HTMLElement;
+function screen(title: string, ...kids: Child[]) {
+  app.replaceChildren(
+    h('header', { class: 'bar' },
+      location.hash && location.hash !== '#/' ? h('a', { href: '#/', class: 'back', 'aria-label': 'Home' }, '←') : h('span', { class: 'logo', 'aria-hidden': 'true' }, '◆'),
+      h('h1', {}, title)),
+    h('main', {}, ...kids),
+  );
+  window.scrollTo(0, 0);
+}
+const busy = (text: string) => h('p', { class: 'busy', role: 'status' }, h('span', { class: 'spin', 'aria-hidden': 'true' }), text);
+const err = (text: string) => h('p', { class: 'err', role: 'alert' }, text);
+const uid = () => 'P-' + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase();
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = () => rej(new Error('image-load-failed'));
+    i.src = src;
+  });
+}
+const toJpeg = (c: HTMLCanvasElement) => c.toDataURL('image/jpeg', 0.88);
+
+// ---------- capture: camera with a frame guide, file upload as fallback ----------
+function capture(onPhoto: (img: HTMLCanvasElement | HTMLImageElement) => void): HTMLElement {
+  const box = h('div', { class: 'capture' });
+  const file = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'file', 'aria-label': 'Choose a photo' }) as HTMLInputElement;
+  file.addEventListener('change', async () => {
+    const f = file.files?.[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    try { onPhoto(await loadImage(url)); } finally { URL.revokeObjectURL(url); }
+  });
+  const camBtn = h('button', { class: 'btn', onclick: () => startCam() }, '📷 Use camera');
+  const upBtn = h('label', { class: 'btn ghost' }, '🖼 Upload photo', file);
+  box.append(h('p', { class: 'hint' }, 'Put the ornament inside the box on the printed reference card, so all four corner squares are in the photo.'), h('div', { class: 'row' }, camBtn, upBtn));
+  let stream: MediaStream | null = null;
+  async function startCam() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    } catch {
+      box.append(err('The camera is not available here. Upload a photo instead.'));
+      return;
+    }
+    const video = h('video', { playsinline: true, autoplay: true, muted: true }) as HTMLVideoElement;
+    video.srcObject = stream;
+    const stop = () => stream?.getTracks().forEach((t) => t.stop());
+    const shoot = h('button', { class: 'btn primary', onclick: () => {
+      const c = h('canvas') as HTMLCanvasElement;
+      c.width = video.videoWidth;
+      c.height = video.videoHeight;
+      c.getContext('2d')?.drawImage(video, 0, 0);
+      stop();
+      onPhoto(c);
+    } }, 'Take photo');
+    box.replaceChildren(h('div', { class: 'viewfinder' }, video, h('div', { class: 'guide', 'aria-hidden': 'true' }, h('span', {}, 'card'))), h('div', { class: 'row' }, shoot, h('button', { class: 'btn ghost', onclick: () => { stop(); box.replaceWith(capture(onPhoto)); } }, 'Cancel')));
+    window.addEventListener('hashchange', stop, { once: true });
+  }
+  return box;
+}
+
+async function prepare(img: HTMLCanvasElement | HTMLImageElement) {
+  const cv = await loadCv();
+  return { cv, rect: rectify(cv, img) };
+}
+
+// ---------- screens ----------
+function home() {
+  screen('Svarna Saboot',
+    h('p', { class: 'lead' }, 'Gold proof: a phone check that the ornament in the vault packet is the one that was pledged.'),
+    h('a', { class: 'btn primary hero', href: '#/demo' }, '▶ Try the demo', h('small', {}, 'No jewellery needed: a pledged ring and two re-scan photos are built in')),
+    h('nav', { class: 'grid' },
+      h('a', { class: 'tile', href: '#/pledge' }, h('b', {}, '1 · Pledge'), h('span', {}, 'Photograph, weigh, sign')),
+      h('a', { class: 'tile', href: '#/rescan' }, h('b', {}, '2 · Re-scan'), h('span', {}, 'Audit or release check')),
+      h('a', { class: 'tile', href: '#/records' }, h('b', {}, 'Records'), h('span', {}, 'Signed, on this phone')),
+      h('a', { class: 'tile', href: '#/card' }, h('b', {}, 'Reference card'), h('span', {}, 'Print at 100%')),
+    ),
+    h('a', { class: 'about-link', href: '#/about' }, 'About and honest limits →'),
+  );
+}
+
+function about() {
+  screen('About',
+    h('p', {}, 'RBI’s 2025 gold-loan Directions ask for an image of each ornament at pledge (para 27) and a check against it at release (para 36). Today that check is done by eye. Svarna Saboot makes it a recorded, signed comparison.'),
+    h('h2', {}, 'What it does'),
+    h('ul', {},
+      h('li', {}, 'Pledge: a photo on a printed reference card, the weight, a timestamp, signed with this phone’s device key.'),
+      h('li', {}, 'Re-scan: a new photo is matched against the record (ORB keypoints + RANSAC; inlier count is the score) and the weights are compared.'),
+      h('li', {}, 'Verdict: Same, Changed (where it differs is shown in red) or Replaced (a different piece, or a weight gap over ' + CONFIG.weightTolG + ' g). Every flag says: send to the appraiser.'),
+      h('li', {}, 'Everything stays on this phone (IndexedDB). It works offline after the first visit. The web server only hosts files.')),
+    h('h2', {}, 'Honest limits'),
+    h('ul', { class: 'limits' },
+      h('li', {}, h('b', {}, 'It does not test purity. '), 'A gold-plated replica that looks and weighs the same needs an appraiser’s tests.'),
+      h('li', {}, h('b', {}, 'It does not tell two identical factory-made pieces apart. '), 'If two pieces have the same design and weight, it will call them the same.'),
+      h('li', {}, h('b', {}, 'Accuracy so far is measured on synthetic data only '), '(free-licence photos with simulated re-shots), not on real vault photos. See the README’s measured table.'),
+      h('li', {}, h('b', {}, 'The device key is a browser key, '), 'not a hardware Keystore. It proves the record was not edited on this phone; it does not prove who held the phone.'),
+      h('li', {}, h('b', {}, 'The app never decides alone. '), 'Every result goes to a human appraiser.')),
+    h('p', { class: 'small' }, 'Hackathon prototype. Build ' + __BUILD__ + '.'),
+  );
+}
+
+function card() {
+  const svg = cardSvg();
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  screen('Reference card',
+    h('p', {}, 'Print this card at 100% (no "fit to page"). The ruler below must measure 10 cm on paper. Place the ornament inside the box.'),
+    h('div', { class: 'cardprev' }, h('img', { src: url, alt: 'Reference card with four corner markers and a 5 mm grid' })),
+    h('div', { class: 'row' },
+      h('a', { class: 'btn primary', href: url, download: 'svarna-saboot-card.svg' }, 'Download card (SVG)'),
+      h('button', { class: 'btn ghost', onclick: () => { const w = window.open(''); if (w) { w.document.write(`<title>Reference card</title><style>@page{size:A4 landscape;margin:10mm}body{margin:0}</style>${svg}`); w.document.close(); w.focus(); w.print(); } } }, 'Print')),
+  );
+}
+
+function pledge() {
+  const body = h('div');
+  screen('Pledge', h('p', {}, 'Step 1 of 2: photograph the ornament on the reference card.'), body);
+  body.append(capture(async (img) => {
+    body.replaceChildren(busy('Finding the card and preparing the photo…'));
+    let rect: { canvas: HTMLCanvasElement; cardFound: boolean };
+    try { rect = (await prepare(img)).rect; } catch { body.replaceChildren(err('Could not load the matcher. Check the connection once, then it works offline.')); return; }
+    const label = h('input', { id: 'label', value: 'Ring', required: true }) as HTMLInputElement;
+    const weight = h('input', { id: 'weight', type: 'number', step: '0.01', min: '0', inputmode: 'decimal', placeholder: 'e.g. 4.12', required: true }) as HTMLInputElement;
+    const save = h('button', { class: 'btn primary', type: 'submit' }, 'Sign and save record');
+    const form = h('form', { class: 'form' },
+      h('label', { for: 'label' }, 'Ornament'), label,
+      h('label', { for: 'weight' }, 'Weight on the vault scale (g)'), weight, save);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const w = Number(weight.value);
+      if (!(w > 0)) { weight.focus(); return; }
+      save.disabled = true;
+      const image = toJpeg(rect.canvas);
+      const cv = await loadCv();
+      const m = compare(cv, rect.canvas, rect.canvas, false);
+      const rec = await signRecord({ id: uid(), label: label.value.trim() || 'Ornament', weightG: Math.round(w * 1000) / 1000, sizeMm: m.sizeA, cardFound: rect.cardFound, createdAt: new Date().toISOString(), imageSha256: await sha256Hex(image) }, image);
+      await putRecord(rec);
+      location.hash = '#/record/' + rec.body.id;
+    });
+    body.replaceChildren(
+      h('p', {}, 'Step 2 of 2: check the crop, then enter the weight.'),
+      h('figure', {}, rect.canvas, h('figcaption', {}, rect.cardFound ? '✓ Card found: cropped and scaled to the card.' : '⚠ No card found: the whole photo is used and the size check is off.')),
+      form);
+  }));
+}
+
+async function records() {
+  screen('Records', busy('Loading…'));
+  const all = await listRecords();
+  const list = h('ul', { class: 'records' });
+  for (const r of all) {
+    list.append(h('li', {}, h('a', { href: '#/record/' + r.body.id },
+      h('img', { src: r.image, alt: '' }),
+      h('span', {}, h('b', {}, r.body.label + (r.demo ? ' (demo)' : '')), h('small', {}, `${r.body.weightG} g · ${new Date(r.body.createdAt).toLocaleString()} · ${r.body.id}`)))));
+  }
+  screen('Records', all.length ? list : h('p', {}, 'No records yet. ', h('a', { href: '#/pledge' }, 'Pledge an ornament'), ' or ', h('a', { href: '#/demo' }, 'try the demo'), '.'));
+}
+
+async function recordView(id: string) {
+  screen('Record', busy('Checking the signature…'));
+  const r = await getRecord(id);
+  if (!r) { screen('Record', err('No such record on this phone.')); return; }
+  const check = await verifyRecord(r);
+  const badge = check.ok
+    ? h('p', { class: 'ok', role: 'status' }, '✓ Signature valid: this record has not been edited since it was signed.')
+    : h('p', { class: 'bad', role: 'alert' }, '✗ Signature invalid: this record was changed after signing (' + (check.why === 'image-changed' ? 'the photo' : 'its details') + '). Do not rely on it; send to the appraiser.');
+  const qrText = JSON.stringify({ t: 'svarna-saboot/1', ...r.body, sig: r.sig, pub: r.pub });
+  const qr = encode(qrText, { ecc: 'L', border: 2 });
+  let d = '';
+  qr.data.forEach((row, y) => row.forEach((on, x) => { if (on) d += `M${x} ${y}h1v1h-1z`; }));
+  const qrSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${qr.size} ${qr.size}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}"/></svg>`;
+  const json = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
+  screen('Record',
+    badge,
+    h('figure', {}, h('img', { src: r.image, alt: 'Pledged ornament, cropped to the reference card' })),
+    h('dl', { class: 'facts' },
+      h('dt', {}, 'Ornament'), h('dd', {}, r.body.label),
+      h('dt', {}, 'Weight'), h('dd', {}, r.body.weightG + ' g'),
+      h('dt', {}, 'Size on card'), h('dd', {}, r.body.cardFound ? `${r.body.sizeMm.w} × ${r.body.sizeMm.h} mm` : 'not measured (no card)'),
+      h('dt', {}, 'Pledged'), h('dd', {}, new Date(r.body.createdAt).toLocaleString()),
+      h('dt', {}, 'Record ID'), h('dd', {}, r.body.id),
+      h('dt', {}, 'Photo hash'), h('dd', { class: 'mono' }, r.body.imageSha256.slice(0, 16) + '…')),
+    h('div', { class: 'row' },
+      h('a', { class: 'btn primary', href: '#/rescan/' + r.body.id }, 'Re-scan this piece'),
+      h('a', { class: 'btn ghost', href: URL.createObjectURL(json), download: r.body.id + '.json' }, 'Export JSON')),
+    h('details', {}, h('summary', {}, 'Export as QR'), h('div', { class: 'qr' }, h('img', { src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(qrSvg), alt: 'QR code of the signed record (without the photo)' })), h('p', { class: 'small' }, 'The QR carries the signed details and the photo’s hash, not the photo.')),
+    h('details', { class: 'debug' }, h('summary', {}, 'Debug panel'),
+      h('p', { class: 'small' }, 'Shows what happens when someone edits a stored record (for example, changes the pledged weight).'),
+      h('button', { class: 'btn danger', 'data-testid': 'tamper', onclick: async () => {
+        const t: PledgeRecord = { ...r, body: { ...r.body, weightG: Math.round((r.body.weightG - 0.25) * 1000) / 1000 } };
+        await putRecord(t);
+        recordView(id);
+      } }, 'Tamper: lower the stored weight by 0.25 g'),
+      h('button', { class: 'btn ghost', onclick: async () => { await deleteRecord(id); location.hash = '#/records'; } }, 'Delete record')),
+  );
+}
+
+async function rescanPick() {
+  screen('Re-scan', busy('Loading…'));
+  const all = await listRecords();
+  screen('Re-scan',
+    h('p', {}, 'Which pledged ornament are you checking?'),
+    all.length
+      ? h('ul', { class: 'records' }, ...all.map((r) => h('li', {}, h('a', { href: '#/rescan/' + r.body.id }, h('img', { src: r.image, alt: '' }), h('span', {}, h('b', {}, r.body.label), h('small', {}, `${r.body.weightG} g · ${r.body.id}`))))))
+      : h('p', {}, 'No records yet. ', h('a', { href: '#/demo' }, 'Try the demo'), '.'));
+}
+
+async function rescan(id: string) {
+  const r = await getRecord(id);
+  if (!r) { screen('Re-scan', err('No such record on this phone.')); return; }
+  const body = h('div');
+  screen('Re-scan: ' + r.body.label, h('p', {}, 'Photograph the piece on the reference card, as at pledge.'), body);
+  body.append(capture(async (img) => {
+    body.replaceChildren(busy('Preparing the photo…'));
+    const { rect } = await prepare(img);
+    const weight = h('input', { id: 'weight', type: 'number', step: '0.01', min: '0', inputmode: 'decimal', required: true }) as HTMLInputElement;
+    const form = h('form', { class: 'form' }, h('label', { for: 'weight' }, 'Weight now (g)'), weight, h('button', { class: 'btn primary', type: 'submit' }, 'Compare with the record'));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const w = Number(weight.value);
+      if (!(w > 0)) { weight.focus(); return; }
+      runCompare(r, rect.canvas, w);
+    });
+    body.replaceChildren(h('figure', {}, rect.canvas, h('figcaption', {}, rect.cardFound ? '✓ Card found.' : '⚠ No card found: the whole photo is used.')), form);
+  }));
+}
+
+async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: number, demoNote?: string) {
+  screen('Result', busy('Matching against the pledge record…'));
+  const check = await verifyRecord(r);
+  const cv = await loadCv();
+  const pledged = document.createElement('canvas');
+  const img = await loadImage(r.image);
+  pledged.width = img.naturalWidth;
+  pledged.height = img.naturalHeight;
+  pledged.getContext('2d')?.drawImage(img, 0, 0);
+  const m = compare(cv, pledged, now, true);
+  const v = decide({ inliers: m.inliers, changedFraction: m.changedFraction, weightPledgedG: r.body.weightG, weightNowG });
+  showVerdict(r, v, m, now, weightNowG, check.ok, demoNote);
+}
+
+function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>, now: HTMLCanvasElement, weightNowG: number, sigOk: boolean, demoNote?: string) {
+  const names = { same: 'Same', changed: 'Changed', replaced: 'Replaced' } as const;
+  const text: Record<Lang, string> = { en: explain(v, 'en', r.body.label), hi: explain(v, 'hi', r.body.label) };
+  const sayBtn = (lang: Lang, label: string) => h('button', { class: 'btn ghost', 'data-testid': 'speak-' + lang, onclick: () => { if (!speak(text[lang], lang)) alert('This browser has no speech engine.'); } }, '🔊 ' + label);
+  const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(2);
+  screen('Result',
+    demoNote ? h('p', { class: 'demo-note' }, demoNote) : null,
+    !sigOk ? h('p', { class: 'bad', role: 'alert' }, '✗ The pledge record’s signature is invalid: it was edited after signing. Treat this result as unreliable.') : null,
+    h('section', { class: 'verdict v-' + v.kind, 'data-testid': 'verdict', 'data-verdict': v.kind, role: 'status' },
+      h('p', { class: 'vname' }, names[v.kind]),
+      h('p', { class: 'vweight', 'data-testid': 'weight-gap' }, `Weight: ${r.body.weightG.toFixed(2)} g pledged → ${weightNowG.toFixed(2)} g now (${sign(v.weightGapG)} g)`),
+      v.kind === 'same' ? h('p', {}, 'The appraiser makes the final check.') : h('p', { class: 'send' }, '→ Send to the appraiser')),
+    h('div', { class: 'pair' },
+      h('figure', {}, h('img', { src: r.image, alt: 'Pledge photo' }), h('figcaption', {}, 'Pledged')),
+      h('figure', {}, v.kind === 'changed' && m.heatmap ? m.heatmap : now, h('figcaption', {}, v.kind === 'changed' ? 'Now: differences in red' : 'Now'))),
+    h('section', { class: 'explain' },
+      h('p', { lang: 'en' }, text.en),
+      h('p', { lang: 'hi', 'data-testid': 'hindi' }, text.hi),
+      h('div', { class: 'row' }, sayBtn('en', 'Read aloud'), sayBtn('hi', 'हिंदी में सुनें'))),
+    h('details', {}, h('summary', {}, 'Match details'),
+      h('dl', { class: 'facts' },
+        h('dt', {}, 'Matched keypoints (score)'), h('dd', {}, `${m.inliers} (same piece at ≥ ${CONFIG.sameMinInliers})`),
+        h('dt', {}, 'Candidate matches'), h('dd', {}, String(m.goodMatches)),
+        h('dt', {}, 'Area that differs'), h('dd', {}, m.changedFraction == null ? 'not aligned' : `${(m.changedFraction * 100).toFixed(1)} % (changed at ≥ ${CONFIG.changedMinFraction * 100} %)`),
+        h('dt', {}, 'Size on card'), h('dd', {}, `${m.sizeA.w}×${m.sizeA.h} mm → ${m.sizeB.w}×${m.sizeB.h} mm`))),
+    h('div', { class: 'row' }, h('a', { class: 'btn ghost', href: '#/record/' + r.body.id }, 'Open the record'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')),
+  );
+}
+
+// ---------- demo mode ----------
+interface DemoSpec { label: string; pledgeWeightG: number; same: { file: string; weightG: number }; swapped: { file: string; weightG: number }; changed?: { file: string; weightG: number }; source: string }
+
+async function demoRecord(spec: DemoSpec): Promise<PledgeRecord> {
+  const all = await listRecords();
+  const have = all.find((r) => r.demo && r.body.label === spec.label);
+  if (have && (await verifyRecord(have)).ok) return have;
+  const { rect } = await prepare(await loadImage('./demo/pledge.jpg'));
+  const image = toJpeg(rect.canvas);
+  const cv = await loadCv();
+  const m = compare(cv, rect.canvas, rect.canvas, false);
+  const rec = await signRecord({ id: 'DEMO-' + uid().slice(2), label: spec.label, weightG: spec.pledgeWeightG, sizeMm: m.sizeA, cardFound: rect.cardFound, createdAt: new Date().toISOString(), imageSha256: await sha256Hex(image) }, image);
+  rec.demo = true;
+  await putRecord(rec);
+  return rec;
+}
+
+async function demo() {
+  screen('Demo', busy('Loading the built-in pledged ring…'));
+  let spec: DemoSpec;
+  let rec: PledgeRecord;
+  try {
+    spec = await (await fetch('./demo/demo.json')).json();
+    rec = await demoRecord(spec);
+  } catch {
+    screen('Demo', err('The demo could not load. Check the connection once, then it works offline.'));
+    return;
+  }
+  const pick = (which: 'same' | 'swapped' | 'changed') => async () => {
+    const s = spec[which];
+    if (!s) return;
+    screen('Result', busy('Preparing the re-scan photo…'));
+    const { rect } = await prepare(await loadImage('./demo/' + s.file));
+    const note = which === 'same' ? 'Demo: the vault packet holds the original ring.' : which === 'swapped' ? 'Demo: an insider swapped in a look-alike ring.' : 'Demo: part of the ring was altered.';
+    runCompare(rec, rect.canvas, s.weightG, note + ` (Synthetic demo photos: ${spec.source}.)`);
+  };
+  screen('Demo',
+    h('p', {}, `A ring was pledged at ${spec.pledgeWeightG.toFixed(2)} g. Months later, at audit, the packet is opened and the ring re-scanned. Pick what is in the packet:`),
+    h('figure', {}, h('img', { src: rec.image, alt: 'The pledged ring, cropped to the reference card' }), h('figcaption', {}, 'Pledged record (signed on this phone)')),
+    h('div', { class: 'choices' },
+      h('button', { class: 'btn primary', 'data-testid': 'demo-same', onclick: pick('same') }, '✓ The same ring', h('small', {}, `${spec.same.weightG.toFixed(2)} g on the scale`)),
+      h('button', { class: 'btn primary alt', 'data-testid': 'demo-swapped', onclick: pick('swapped') }, '⇄ A swapped ring', h('small', {}, `${spec.swapped.weightG.toFixed(2)} g on the scale`)),
+      spec.changed ? h('button', { class: 'btn ghost', 'data-testid': 'demo-changed', onclick: pick('changed') }, '✎ The ring, altered', h('small', {}, `${spec.changed.weightG.toFixed(2)} g on the scale`)) : null),
+    h('p', { class: 'small' }, 'Demo photos are synthetic: ' + spec.source + '.'),
+  );
+}
+
+// ---------- router ----------
+function route() {
+  const [, a = '', b = ''] = (location.hash || '#/').split('/');
+  if (a === 'demo') return demo();
+  if (a === 'pledge') return pledge();
+  if (a === 'records') return records();
+  if (a === 'record' && b) return recordView(decodeURIComponent(b));
+  if (a === 'rescan' && b) return rescan(decodeURIComponent(b));
+  if (a === 'rescan') return rescanPick();
+  if (a === 'card') return card();
+  if (a === 'about') return about();
+  return home();
+}
+window.addEventListener('hashchange', route);
+route();
+// warm the matcher in the background once the home screen is up, so the demo's first match is not a cold start
+setTimeout(() => { loadCv().catch(() => {}); }, 1500);
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+
+// test hooks for the M3 evaluation and e2e (harmless in production: same functions the app already uses)
+Object.assign(globalThis, { __svarna: { loadCv, rectify, compare, decide, CONFIG } });

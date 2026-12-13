@@ -1,0 +1,11 @@
+{
+  "name": "Svarna Saboot",
+  "short_name": "Svarna Saboot",
+  "description": "Gold proof: a phone check for gold-loan vault ornaments (hackathon prototype).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d1a14",
+  "theme_color": "#1d1a14",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

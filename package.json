@@ -1,0 +1,24 @@
+{
+  "name": "svarna-saboot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Svarna Saboot: a phone check for gold-loan vault ornaments (hackathon prototype)",
+  "scripts": {
+    "dev": "node scripts/copy-vendor.mjs && vite",
+    "build": "node scripts/copy-vendor.mjs && tsc --noEmit && vite build --logLevel warn && node scripts/postbuild.mjs",
+    "preview": "vite preview --port 4174 --strictPort",
+    "e2e": "playwright test",
+    "eval": "node scripts/run-eval.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@techstark/opencv-js": "^5.0.0-release.1",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
