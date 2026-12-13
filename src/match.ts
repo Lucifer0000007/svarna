@@ -46,11 +46,9 @@ export function ornamentMask(cv: CV, rgba: CV): CV {
 }
 
 function bboxMm(cv: CV, mask: CV) {
-  const pts = new cv.Mat();
-  cv.findNonZero(mask, pts);
-  if (pts.rows === 0) { pts.delete(); return { w: 0, h: 0 }; }
-  const r = cv.boundingRect(pts);
-  pts.delete();
+  if (cv.countNonZero(mask) === 0) return { w: 0, h: 0 };
+  // boundingRect of a single-channel image = the box around its non-zero pixels
+  const r = cv.boundingRect(mask);
   return { w: +(r.width / CONFIG.pxPerMm).toFixed(1), h: +(r.height / CONFIG.pxPerMm).toFixed(1) };
 }
 
@@ -105,7 +103,7 @@ export function compare(cv: CV, a: HTMLCanvasElement, b: HTMLCanvasElement, want
       cleanup.push(s, d, inl, H);
       if (!H.empty() && saneHomography(H)) {
         out.inliers = cv.countNonZero(inl);
-        const diff = differ(cv, A, B, mA, H, wantHeatmap);
+        const diff = differ(cv, A, B, mA, mB, H, wantHeatmap);
         out.changedFraction = diff.fraction;
         out.heatmap = diff.canvas;
       }
@@ -122,27 +120,43 @@ function saneHomography(H: CV): boolean {
   return det > 0.36 && det < 2.6 && Math.abs(h[6]) < 0.002 && Math.abs(h[7]) < 0.002;
 }
 
-function differ(cv: CV, A: CV, B: CV, mA: CV, H: CV, wantCanvas: boolean): { fraction: number; canvas: HTMLCanvasElement | null } {
+function differ(cv: CV, A: CV, B: CV, mA: CV, mB: CV, H: CV, wantCanvas: boolean): { fraction: number; canvas: HTMLCanvasElement | null } {
+  const size = new cv.Size(A.cols, A.rows);
   const warped = new cv.Mat();
-  cv.warpPerspective(B, warped, H, new cv.Size(A.cols, A.rows), cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255, 255, 255, 255));
-  const ga = new cv.Mat();
-  const gb = new cv.Mat();
-  cv.cvtColor(A, ga, cv.COLOR_RGBA2GRAY);
-  cv.cvtColor(warped, gb, cv.COLOR_RGBA2GRAY);
-  // compare local structure, not brightness: normalise each image, blur away noise and small misalignment
-  cv.equalizeHist(ga, ga);
-  cv.equalizeHist(gb, gb);
-  cv.GaussianBlur(ga, ga, new cv.Size(9, 9), 0);
-  cv.GaussianBlur(gb, gb, new cv.Size(9, 9), 0);
+  cv.warpPerspective(B, warped, H, size, cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255, 255, 255, 255));
+  const wmB = new cv.Mat();
+  cv.warpPerspective(mB, wmB, H, size, cv.INTER_NEAREST);
+  // where to look: around the ornament in either photo (a removed part leaves the pledge mask, an added one the re-scan's)
+  const roi = new cv.Mat();
+  cv.bitwise_or(mA, wmB, roi);
+  const k5 = cv.getStructuringElement(cv.MORPH_ELLIPSE, new cv.Size(5 * CONFIG.pxPerMm, 5 * CONFIG.pxPerMm));
+  cv.dilate(roi, roi, k5);
+  // colour difference in Lab: chroma (a, b) counts fully, lightness at 0.3 so a change of lighting is not a change of piece
+  const lab = (m: CV) => {
+    const rgb = new cv.Mat();
+    cv.cvtColor(m, rgb, cv.COLOR_RGBA2RGB);
+    const l = new cv.Mat();
+    cv.cvtColor(rgb, l, cv.COLOR_RGB2Lab);
+    cv.GaussianBlur(l, l, new cv.Size(7, 7), 0);
+    rgb.delete();
+    return l;
+  };
+  const la = lab(A);
+  const lb = lab(warped);
   const d = new cv.Mat();
-  cv.absdiff(ga, gb, d);
+  cv.absdiff(la, lb, d);
+  const ch = new cv.MatVector();
+  cv.split(d, ch);
+  const de = new cv.Mat();
+  cv.addWeighted(ch.get(1), 1, ch.get(2), 1, 0, de);
+  cv.addWeighted(de, 1, ch.get(0), 0.3, 0, de);
   const bin = new cv.Mat();
-  cv.threshold(d, bin, 60, 255, cv.THRESH_BINARY);
+  cv.threshold(de, bin, 24, 255, cv.THRESH_BINARY);
   const k = cv.getStructuringElement(cv.MORPH_ELLIPSE, new cv.Size(9, 9));
   cv.morphologyEx(bin, bin, cv.MORPH_OPEN, k);
-  cv.bitwise_and(bin, mA, bin);
-  const area = cv.countNonZero(mA);
-  const fraction = area ? cv.countNonZero(bin) / area : 0;
+  cv.bitwise_and(bin, roi, bin);
+  const area = Math.max(cv.countNonZero(mA), 1);
+  const fraction = Math.min(1, cv.countNonZero(bin) / area);
   let canvas: HTMLCanvasElement | null = null;
   if (wantCanvas) {
     const vis = warped.clone();
@@ -154,6 +168,6 @@ function differ(cv: CV, A: CV, B: CV, mA: CV, H: CV, wantCanvas: boolean): { fra
     cv.imshow(canvas, vis);
     vis.delete(); red.delete(); blend.delete();
   }
-  for (const x of [warped, ga, gb, d, bin, k]) x.delete();
+  for (const x of [warped, wmB, roi, k5, la, lb, d, ch, de, bin, k]) x.delete();
   return { fraction, canvas };
 }

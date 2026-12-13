@@ -93,7 +93,7 @@ async function prepare(img: HTMLCanvasElement | HTMLImageElement) {
 function home() {
   screen('Svarna Saboot',
     h('p', { class: 'lead' }, 'Gold proof: a phone check that the ornament in the vault packet is the one that was pledged.'),
-    h('a', { class: 'btn primary hero', href: '#/demo' }, '▶ Try the demo', h('small', {}, 'No jewellery needed: a pledged ring and two re-scan photos are built in')),
+    h('a', { class: 'btn primary hero', href: '#/demo' }, '▶ Try the demo', h('small', {}, 'No jewellery needed: a pledged ring and three re-scan photos are built in')),
     h('nav', { class: 'grid' },
       h('a', { class: 'tile', href: '#/pledge' }, h('b', {}, '1 · Pledge'), h('span', {}, 'Photograph, weigh, sign')),
       h('a', { class: 'tile', href: '#/rescan' }, h('b', {}, '2 · Re-scan'), h('span', {}, 'Audit or release check')),
@@ -249,7 +249,7 @@ async function rescan(id: string) {
   }));
 }
 
-async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: number, demoNote?: string) {
+async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: number, demoNote?: string, fromDemo = false) {
   screen('Result', busy('Matching against the pledge record…'));
   const check = await verifyRecord(r);
   const cv = await loadCv();
@@ -260,10 +260,10 @@ async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: n
   pledged.getContext('2d')?.drawImage(img, 0, 0);
   const m = compare(cv, pledged, now, true);
   const v = decide({ inliers: m.inliers, changedFraction: m.changedFraction, weightPledgedG: r.body.weightG, weightNowG });
-  showVerdict(r, v, m, now, weightNowG, check.ok, demoNote);
+  showVerdict(r, v, m, now, weightNowG, check.ok, demoNote, fromDemo);
 }
 
-function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>, now: HTMLCanvasElement, weightNowG: number, sigOk: boolean, demoNote?: string) {
+function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>, now: HTMLCanvasElement, weightNowG: number, sigOk: boolean, demoNote?: string, fromDemo = false) {
   const names = { same: 'Same', changed: 'Changed', replaced: 'Replaced' } as const;
   const text: Record<Lang, string> = { en: explain(v, 'en', r.body.label), hi: explain(v, 'hi', r.body.label) };
   const sayBtn = (lang: Lang, label: string) => h('button', { class: 'btn ghost', 'data-testid': 'speak-' + lang, onclick: () => { if (!speak(text[lang], lang)) alert('This browser has no speech engine.'); } }, '🔊 ' + label);
@@ -288,7 +288,9 @@ function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>,
         h('dt', {}, 'Candidate matches'), h('dd', {}, String(m.goodMatches)),
         h('dt', {}, 'Area that differs'), h('dd', {}, m.changedFraction == null ? 'not aligned' : `${(m.changedFraction * 100).toFixed(1)} % (changed at ≥ ${CONFIG.changedMinFraction * 100} %)`),
         h('dt', {}, 'Size on card'), h('dd', {}, `${m.sizeA.w}×${m.sizeA.h} mm → ${m.sizeB.w}×${m.sizeB.h} mm`))),
-    h('div', { class: 'row' }, h('a', { class: 'btn ghost', href: '#/record/' + r.body.id }, 'Open the record'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')),
+    h('div', { class: 'row' },
+      fromDemo ? h('a', { class: 'btn primary', href: '#/demo' }, '↺ Try another photo') : null,
+      h('a', { class: 'btn ghost', href: '#/record/' + r.body.id }, 'Open the record'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')),
   );
 }
 
@@ -309,7 +311,7 @@ async function demoRecord(spec: DemoSpec): Promise<PledgeRecord> {
   return rec;
 }
 
-async function demo() {
+async function demo(which: '' | 'same' | 'swapped' | 'changed' = '') {
   screen('Demo', busy('Loading the built-in pledged ring…'));
   let spec: DemoSpec;
   let rec: PledgeRecord;
@@ -320,14 +322,16 @@ async function demo() {
     screen('Demo', err('The demo could not load. Check the connection once, then it works offline.'));
     return;
   }
-  const pick = (which: 'same' | 'swapped' | 'changed') => async () => {
+  const pick = (w: 'same' | 'swapped' | 'changed') => () => { location.hash = '#/demo/' + w; };
+  const run = async (which: 'same' | 'swapped' | 'changed') => {
     const s = spec[which];
     if (!s) return;
     screen('Result', busy('Preparing the re-scan photo…'));
     const { rect } = await prepare(await loadImage('./demo/' + s.file));
     const note = which === 'same' ? 'Demo: the vault packet holds the original ring.' : which === 'swapped' ? 'Demo: an insider swapped in a look-alike ring.' : 'Demo: part of the ring was altered.';
-    runCompare(rec, rect.canvas, s.weightG, note + ` (Synthetic demo photos: ${spec.source}.)`);
+    runCompare(rec, rect.canvas, s.weightG, note + ` (Synthetic demo photos: ${spec.source}.)`, true);
   };
+  if (which) return run(which);
   screen('Demo',
     h('p', {}, `A ring was pledged at ${spec.pledgeWeightG.toFixed(2)} g. Months later, at audit, the packet is opened and the ring re-scanned. Pick what is in the packet:`),
     h('figure', {}, h('img', { src: rec.image, alt: 'The pledged ring, cropped to the reference card' }), h('figcaption', {}, 'Pledged record (signed on this phone)')),
@@ -342,7 +346,7 @@ async function demo() {
 // ---------- router ----------
 function route() {
   const [, a = '', b = ''] = (location.hash || '#/').split('/');
-  if (a === 'demo') return demo();
+  if (a === 'demo') return demo(b as '' | 'same' | 'swapped' | 'changed');
   if (a === 'pledge') return pledge();
   if (a === 'records') return records();
   if (a === 'record' && b) return recordView(decodeURIComponent(b));

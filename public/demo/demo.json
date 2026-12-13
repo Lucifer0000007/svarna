@@ -1,0 +1,8 @@
+{
+  "label": "Opal ring",
+  "pledgeWeightG": 4.12,
+  "same": { "file": "same.jpg", "weightG": 4.12 },
+  "swapped": { "file": "swapped.jpg", "weightG": 3.87 },
+  "changed": { "file": "changed.jpg", "weightG": 4.12 },
+  "source": "two look-alike opal rings photographed by Danmekis, Wikimedia Commons, CC BY-SA 3.0, placed on the card and re-shot by a simulator"
+}

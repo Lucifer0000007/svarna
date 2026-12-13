@@ -1,0 +1,146 @@
+[
+  {
+    "file": "piece01_pairA.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Gold_Ring.JPG",
+    "author": "Sujit kumar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": "A",
+    "kind": "ring"
+  },
+  {
+    "file": "piece02_pairA.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Burmese_ruby_gemstone,_within_a_22k_gold_ring,_in_West_Bengal,_India,_photographed_by_Yogabrata_Chakraborty,_on_May_6,_2023.jpg",
+    "author": "Billjones94",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": "A",
+    "kind": "ring"
+  },
+  {
+    "file": "piece03_pairB.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Gold_Jhumka,_dogra_culture,_Jammu.jpg",
+    "author": "SpeakingArch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": "B",
+    "kind": "earring"
+  },
+  {
+    "file": "piece04_pairB.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Golden_Dogri_Jhumka,_Dogra_culture,_Jammu.jpg",
+    "author": "SpeakingArch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": "B",
+    "kind": "earring"
+  },
+  {
+    "file": "piece05_pairC.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Gold_Jhumka,_Dogra_Culture,_Jammu.jpg",
+    "author": "SpeakingArch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": "C",
+    "kind": "earring"
+  },
+  {
+    "file": "piece06_pairC.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Gold_dogri_jhumka,_Jammu.jpg",
+    "author": "SpeakingArch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": "C",
+    "kind": "earring"
+  },
+  {
+    "file": "piece07_pairD.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Plain_18K_domed_gold_ring.jpg",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": "D",
+    "kind": "ring"
+  },
+  {
+    "file": "piece08_pairD.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Gold_ring_with_carat_inscription.jpeg",
+    "author": "Arvind",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "group": "D",
+    "kind": "ring"
+  },
+  {
+    "file": "piece09_pairE.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Black_Opal_Ring_with_Diamond.jpg",
+    "author": "Danmekis",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "group": "E",
+    "kind": "ring"
+  },
+  {
+    "file": "piece10_pairE.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Opal_Ring.JPG",
+    "author": "Danmekis",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "group": "E",
+    "kind": "ring"
+  },
+  {
+    "file": "piece11.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Chandbali_Earrings.jpg",
+    "author": "Salil Kumar Mukherjee",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": null,
+    "kind": "earring"
+  },
+  {
+    "file": "piece12.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Bangle.JPG",
+    "author": "Anton Croos",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "group": null,
+    "kind": "bangle"
+  },
+  {
+    "file": "piece13.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:A_big_bangle_one.JPG",
+    "author": "Bhaskaranaidu",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "group": null,
+    "kind": "bangle"
+  },
+  {
+    "file": "piece14.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:A_chain_with_locket.jpg",
+    "author": "Bhaskaranaidu",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "group": null,
+    "kind": "pendant"
+  },
+  {
+    "file": "piece15.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:A_golden_chain.JPG",
+    "author": "Bhaskaranaidu",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "group": null,
+    "kind": "chain"
+  },
+  {
+    "file": "piece16.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Kundu_Nath_or_Karolu_Nose_Ring,_Himachali_Style_(murki).jpg",
+    "author": "SpeakingArch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "group": null,
+    "kind": "nose ring"
+  }
+]

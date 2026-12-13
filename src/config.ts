@@ -10,9 +10,9 @@ export const CONFIG = {
   /** Weight tolerance in grams: a gap above this is reported (PROMPT.md: 0.02 g, configurable). */
   weightTolG: 0.02,
   /** RANSAC inliers at or above this: the same piece. Set from the M3 table. */
-  sameMinInliers: 25,
+  sameMinInliers: 31,
   /** Share of the ornament's area that differs after alignment, at or above this: "Changed". Set from the M3 table. */
-  changedMinFraction: 0.12,
+  changedMinFraction: 0.07,
   orbFeatures: 1500,
   ratio: 0.8,
   ransacPx: 4,
