@@ -15,8 +15,8 @@ What these pictures are: AI-generated or catalog images pasted onto a drawn card
 photo, and the pasted square around the bangle is visible. Say so if a judge asks.
 
 Boards: `DEMO_BOARD_carved_only.png` has steps 1 and 3 only and is safe for public material. `DEMO_BOARD.png` also has
-step 2 with the CaratLane photos; it is for internal use and is git-ignored. Both boards were made by hand, so they do
-not pick up the corrections below. In particular, the board's caption for 1d and its line "even a near-identical twin"
+step 2 with the CaratLane photos; it is for internal use and is git-ignored. The repo has no script that builds the boards, so they
+do not pick up the corrections below. In particular, the board's caption for 1d and its line "even a near-identical twin"
 say more than the data supports.
 
 ## 1_carved_bangle: the main story (our own AI-generated images, safe to show)
@@ -47,7 +47,8 @@ These photos are CaratLane's. Don't put them in the submitted deck or show them 
 ## 3_no_card
 
 3a_photo_without_card.jpg: at Pledge or Re-scan the app refuses the photo ("No reference card found"), offers
-"Take the photo again", and does not sign or compare. Tested on this one photo and three others (test-data/ext/RESULTS.md).
+"Take the photo again", and does not sign or compare. Tested on three photos without a card: this one and two catalog photos (test-data/ext/RESULTS.md). An ordinary
+cluttered phone photo and a half-visible card have not been tried.
 
 ## Other files
 - `0_print_this_reference_card.svg`: print it at 100 % (no "fit to page"). It must measure 15 cm by 10 cm on paper. A
