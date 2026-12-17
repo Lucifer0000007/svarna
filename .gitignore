@@ -7,3 +7,8 @@ playwright-report/
 *.log
 
 .vercel
+
+test-data/ext/
+demo-pictures/2_plain_bangle/
+demo-pictures/slides/catalog_*
+demo-pictures/expected-screens/2*

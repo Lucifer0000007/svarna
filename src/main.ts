@@ -84,6 +84,16 @@ function capture(onPhoto: (img: HTMLCanvasElement | HTMLImageElement) => void): 
   return box;
 }
 
+/** No card in the photo: refuse to pledge or compare. Without the card the crop, scale and size check are guesses, and a
+ * card-less re-scan was measured scoring "Same" against a carded pledge (live test, 18 Dec). */
+function noCard(photo: HTMLCanvasElement, retry: () => void): HTMLElement[] {
+  return [
+    h('figure', {}, photo, h('figcaption', {}, 'Your photo')),
+    h('p', { class: 'bad', role: 'alert', 'data-testid': 'no-card' }, '✗ No reference card found. Put the ornament on the printed card and take the photo again so all four corner squares are in view.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: retry }, 'Take the photo again'), h('a', { class: 'btn ghost', href: '#/card' }, 'Print the card')),
+  ];
+}
+
 async function prepare(img: HTMLCanvasElement | HTMLImageElement) {
   const cv = await loadCv();
   return { cv, rect: rectify(cv, img) };
@@ -143,6 +153,7 @@ function pledge() {
     body.replaceChildren(busy('Finding the card and preparing the photo…'));
     let rect: { canvas: HTMLCanvasElement; cardFound: boolean };
     try { rect = (await prepare(img)).rect; } catch { body.replaceChildren(err('Could not load the matcher. Check the connection once, then it works offline.')); return; }
+    if (!rect.cardFound) { body.replaceChildren(...noCard(rect.canvas, pledge)); return; }
     const label = h('input', { id: 'label', value: 'Ring', required: true }) as HTMLInputElement;
     const weight = h('input', { id: 'weight', type: 'number', step: '0.01', min: '0', inputmode: 'decimal', placeholder: 'e.g. 4.12', required: true }) as HTMLInputElement;
     const save = h('button', { class: 'btn primary', type: 'submit' }, 'Sign and save record');
@@ -163,7 +174,7 @@ function pledge() {
     });
     body.replaceChildren(
       h('p', {}, 'Step 2 of 2: check the crop, then enter the weight.'),
-      h('figure', {}, rect.canvas, h('figcaption', {}, rect.cardFound ? '✓ Card found: cropped and scaled to the card.' : '⚠ No card found: the whole photo is used and the size check is off.')),
+      h('figure', {}, rect.canvas, h('figcaption', {}, '✓ Card found: cropped and scaled to the card.')),
       form);
   }));
 }
@@ -239,6 +250,7 @@ async function rescan(id: string) {
   body.append(capture(async (img) => {
     body.replaceChildren(busy('Preparing the photo…'));
     const { rect } = await prepare(img);
+    if (!rect.cardFound) { body.replaceChildren(...noCard(rect.canvas, () => rescan(id))); return; }
     const weight = h('input', { id: 'weight', type: 'number', step: '0.01', min: '0', inputmode: 'decimal', required: true }) as HTMLInputElement;
     const form = h('form', { class: 'form' }, h('label', { for: 'weight' }, 'Weight now (g)'), weight, h('button', { class: 'btn primary', type: 'submit' }, 'Compare with the record'));
     form.addEventListener('submit', (e) => {
@@ -247,7 +259,7 @@ async function rescan(id: string) {
       if (!(w > 0)) { weight.focus(); return; }
       runCompare(r, rect.canvas, w);
     });
-    body.replaceChildren(h('figure', {}, rect.canvas, h('figcaption', {}, rect.cardFound ? '✓ Card found.' : '⚠ No card found: the whole photo is used.')), form);
+    body.replaceChildren(h('figure', {}, rect.canvas, h('figcaption', {}, '✓ Card found.')), form);
   }));
 }
 

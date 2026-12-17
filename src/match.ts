@@ -19,6 +19,18 @@ export interface Compare {
   heatmap: HTMLCanvasElement | null;
 }
 
+/** Grey image for keypoints, optionally contrast-boosted (CLAHE) so smooth polished metal still yields corners. */
+function grey(cv: CV, rgba: CV): CV {
+  const g = new cv.Mat();
+  cv.cvtColor(rgba, g, cv.COLOR_RGBA2GRAY);
+  if (CONFIG.claheClip > 0) {
+    const c = new cv.CLAHE(CONFIG.claheClip, new cv.Size(8, 8));
+    c.apply(g, g);
+    c.delete();
+  }
+  return g;
+}
+
 /** Ornament mask: saturated (gold) or dark (stones, enamel) pixels; the card's grey grid is neither. */
 export function ornamentMask(cv: CV, rgba: CV): CV {
   const rgb = new cv.Mat();
@@ -57,11 +69,10 @@ export function compare(cv: CV, a: HTMLCanvasElement, b: HTMLCanvasElement, want
   const B = cv.imread(b);
   const mA = ornamentMask(cv, A);
   const mB = ornamentMask(cv, B);
-  const gA = new cv.Mat();
-  const gB = new cv.Mat();
-  cv.cvtColor(A, gA, cv.COLOR_RGBA2GRAY);
-  cv.cvtColor(B, gB, cv.COLOR_RGBA2GRAY);
-  const orb = new cv.ORB(CONFIG.orbFeatures);
+  const gA = grey(cv, A);
+  const gB = grey(cv, B);
+  // nfeatures, scaleFactor, nlevels, edgeThreshold, firstLevel, WTA_K, scoreType (0 = HARRIS), patchSize, fastThreshold
+  const orb = new cv.ORB(CONFIG.orbFeatures, 1.2, 8, 31, 0, 2, 0, 31, CONFIG.orbFastThreshold);
   const kA = new cv.KeyPointVector();
   const kB = new cv.KeyPointVector();
   const dA = new cv.Mat();

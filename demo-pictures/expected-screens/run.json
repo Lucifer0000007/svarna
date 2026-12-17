@@ -1,0 +1,65 @@
+[
+ {
+  "step": "1b_same",
+  "file": "1_carved_bangle/1b_rescan_same_piece.jpg",
+  "weight": "12.41",
+  "expected": "same",
+  "got": "same",
+  "ms": 400,
+  "details": "Matched keypoints (score) 604 (same piece at ≥ 40) Candidate matches 644 Area that differs 0.0 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60.5×58.3 mm"
+ },
+ {
+  "step": "1b_weight_gap",
+  "file": "1_carved_bangle/1b_rescan_same_piece.jpg",
+  "weight": "12.10",
+  "expected": "replaced",
+  "got": "replaced",
+  "ms": 347,
+  "details": "Matched keypoints (score) 604 (same piece at ≥ 40) Candidate matches 644 Area that differs 0.0 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60.5×58.3 mm"
+ },
+ {
+  "step": "1c_twin",
+  "file": "1_carved_bangle/1c_rescan_twin_bangle.jpg",
+  "weight": "12.40",
+  "expected": "replaced",
+  "got": "replaced",
+  "ms": 389,
+  "details": "Matched keypoints (score) 27 (same piece at ≥ 40) Candidate matches 86 Area that differs 2.4 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60×60.8 mm"
+ },
+ {
+  "step": "1d_brass_copy",
+  "file": "1_carved_bangle/1d_rescan_brass_copy.jpg",
+  "weight": "11.20",
+  "expected": "replaced",
+  "got": "replaced",
+  "ms": 357,
+  "details": "Matched keypoints (score) 30 (same piece at ≥ 40) Candidate matches 86 Area that differs 2.5 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 65×56.8 mm"
+ },
+ {
+  "step": "1e_altered",
+  "file": "1_carved_bangle/1e_rescan_altered.jpg",
+  "weight": "12.40",
+  "expected": "changed",
+  "got": "changed",
+  "ms": 322,
+  "details": "Matched keypoints (score) 561 (same piece at ≥ 40) Candidate matches 597 Area that differs 14.2 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60.5×57.8 mm"
+ },
+ {
+  "step": "2b_same",
+  "file": "2_plain_bangle/2b_rescan_same_piece.jpg",
+  "weight": "9.80",
+  "expected": "same",
+  "got": "same",
+  "ms": 373,
+  "details": "Matched keypoints (score) 431 (same piece at ≥ 40) Candidate matches 455 Area that differs 0.0 % (changed at ≥ 3 %) Size on card 42.5×23.3 mm → 42.5×23.3 mm"
+ },
+ {
+  "step": "2c_lookalike",
+  "file": "2_plain_bangle/2c_rescan_lookalike.jpg",
+  "weight": "9.80",
+  "expected": "replaced",
+  "got": "replaced",
+  "ms": 197,
+  "details": "Matched keypoints (score) 0 (same piece at ≥ 40) Candidate matches 2 Area that differs not aligned Size on card 42.5×23.3 mm → 37.8×12 mm"
+ }
+]

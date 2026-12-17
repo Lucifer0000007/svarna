@@ -179,7 +179,7 @@ export async function genPiece(file: string, seed: number, n = 3): Promise<GenIt
   return out;
 }
 
-export interface PairResult { a: string; b: string; inliers: number; changed: number | null; cardA: boolean; cardB: boolean; ms: number }
+export interface PairResult { a: string; b: string; inliers: number; changed: number | null; kpA: number; kpB: number; cardA: boolean; cardB: boolean; ms: number }
 
 const rectCache = new Map<string, { canvas: HTMLCanvasElement; cardFound: boolean }>();
 async function rect(path: string) {
@@ -199,7 +199,7 @@ export async function evalPairs(pairs: [string, string][]): Promise<PairResult[]
     const B = await rect(b);
     const t = performance.now();
     const m = compare(cv, A.canvas, B.canvas, false);
-    res.push({ a, b, inliers: m.inliers, changed: m.changedFraction, cardA: A.cardFound, cardB: B.cardFound, ms: Math.round(performance.now() - t) });
+    res.push({ a, b, inliers: m.inliers, changed: m.changedFraction, kpA: m.keypointsA, kpB: m.keypointsB, cardA: A.cardFound, cardB: B.cardFound, ms: Math.round(performance.now() - t) });
   }
   return res;
 }
@@ -209,5 +209,8 @@ export async function rectifyOne(path: string): Promise<{ cardFound: boolean; w:
   return { cardFound: v.cardFound, w: v.canvas.width, h: v.canvas.height, jpeg: v.canvas.toDataURL('image/jpeg', 0.85) };
 }
 
-Object.assign(globalThis, { harness: { genPiece, evalPairs, rectifyOne } });
+/** Experiments only: override matcher settings in this page (the app reads the same CONFIG object). */
+export function setConfig(o: Partial<typeof CONFIG>) { Object.assign(CONFIG, o); return { ...CONFIG }; }
+
+Object.assign(globalThis, { harness: { genPiece, evalPairs, rectifyOne, setConfig } });
 document.body.dataset.ready = '1';
