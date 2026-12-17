@@ -111,7 +111,7 @@ async function prepare(img: HTMLCanvasElement | HTMLImageElement) {
 // ---------- screens ----------
 function home() {
   screen('Svarna Saboot',
-    h('p', { class: 'lead' }, 'Gold proof: a phone check that the ornament in the vault packet is the one that was pledged.'),
+    h('p', { class: 'lead' }, 'Proof that the gold in the packet is the gold that was pledged.'),
     h('a', { class: 'btn primary hero', href: '#/demo' }, '▶ Try the demo', h('small', {}, 'No jewellery needed: a pledged ring and three re-scan photos are built in')),
     h('nav', { class: 'grid' },
       h('a', { class: 'tile', href: '#/pledge' }, h('b', {}, '1 · Pledge'), h('span', {}, 'Photograph, weigh, sign')),
@@ -125,24 +125,26 @@ function home() {
 
 function about() {
   screen('About',
-    h('p', {}, 'RBI’s 2025 gold-loan Directions ask for an image of each ornament at pledge (para 27) and a check against it at release (para 36). Today that check is done by eye. Svarna Saboot makes it a recorded, signed comparison.'),
+    h('p', {}, 'RBI’s 2025 gold-loan Directions ask for an image of each ornament at pledge (para 27) and a check against it at release (para 36). Today that check is done by eye. Svarna Saboot makes it a recorded, signed comparison. It runs on the phone with no network, and every flag goes to a human appraiser.'),
     h('h2', {}, 'What it does'),
     h('ul', {},
       h('li', {}, 'Pledge: a photo on a printed reference card, the weight, a timestamp, signed with this phone’s device key.'),
-      h('li', {}, 'Re-scan: a new photo is matched against the record (ORB keypoints + RANSAC; inlier count is the score) and the weights are compared.'),
+      h('li', {}, 'Re-scan, three checks. Look: the new photo is matched against the pledge photo (ORB keypoints + RANSAC; the inlier count is the score). Size: the printed card gives the scale, so both photos are in millimetres and the two sizes are shown side by side. Weight: the scale reading is compared with the pledged weight.'),
       h('li', {}, 'Verdict: Same, Changed (where it differs is shown in red) or Replaced (a different piece, or a weight gap over ' + CONFIG.weightTolG + ' g). Every flag says: send to the appraiser.'),
       h('li', {}, 'Everything stays on this phone (IndexedDB). It works offline after the first visit. The web server only hosts files.')),
     h('h2', {}, 'Honest limits'),
     h('ul', { class: 'limits' },
       h('li', {}, h('b', {}, 'It does not test purity. '), 'A gold-plated replica that looks and weighs the same needs an appraiser’s tests.'),
       h('li', {}, h('b', {}, 'It does not tell two identical factory-made pieces apart. '), 'If two pieces have the same design and weight, it will call them the same.'),
+      h('li', {}, h('b', {}, 'Size is shown, not judged. '), 'The verdict comes from the look and the weight. The size in millimetres is under Match details for the appraiser to read; our size reading of the same piece still varies by a few millimetres between photos, so it does not decide anything yet.'),
+      h('li', {}, h('b', {}, 'The weight is typed in. '), 'Staff read the vault scale and enter the number. The app does not read the scale itself.'),
       h('li', {}, h('b', {}, 'It needs the same pose. '), 'The same bangle photographed from a different angle matched in only 1 of 50 test pairs. Lay the piece flat on the card, the same way up as at pledge.'),
       h('li', {}, h('b', {}, 'It can miss the real piece. '), 'In our test, 13 of 50 simulated re-shots of the same bangle photo were not called Same. A miss shows as Replaced or Changed, so it goes to the appraiser.'),
       h('li', {}, h('b', {}, 'The photo does not catch a change of tint. '), 'In our test a brass-coloured copy with the same shape matched on the photo. Only the weight catches that.'),
       h('li', {}, h('b', {}, 'Accuracy is measured on test images only: '), 'free-licence, catalog and AI-generated pictures placed on the card in software. No phone photo of real gold has been tested yet. The numbers are in the project README.'),
       h('li', {}, h('b', {}, 'The device key is a browser key, '), 'not a hardware Keystore. It proves the record was not edited on this phone; it does not prove who held the phone.'),
       h('li', {}, h('b', {}, 'The app never decides alone. '), 'Every result goes to a human appraiser.')),
-    h('p', { class: 'small' }, 'Hackathon prototype. Build ' + __BUILD__ + '.'),
+    h('p', { class: 'small' }, 'This is the web prototype of the matching, weight and signed-record steps. The Android app in our plan (hardware Keystore, on-device models) is not built yet; the explanations here are fixed sentences, not an AI model. Build ' + __BUILD__ + '.'),
   );
 }
 
@@ -177,12 +179,19 @@ function pledge() {
       const w = Number(weight.value);
       if (!(w > 0)) { weight.focus(); return; }
       save.disabled = true;
-      const image = toJpeg(rect.canvas);
-      const cv = await loadCv();
-      const m = compare(cv, rect.canvas, rect.canvas, false);
-      const rec = await signRecord({ id: uid(), label: label.value.trim() || 'Ornament', weightG: Math.round(w * 1000) / 1000, sizeMm: m.sizeA, cardFound: rect.cardFound, createdAt: new Date().toISOString(), imageSha256: await sha256Hex(image) }, image);
-      await putRecord(rec);
-      location.hash = '#/record/' + rec.body.id;
+      form.querySelector('.err')?.remove();
+      try {
+        const image = toJpeg(rect.canvas);
+        const cv = await loadCv();
+        const m = compare(cv, rect.canvas, rect.canvas, false);
+        const rec = await signRecord({ id: uid(), label: label.value.trim() || 'Ornament', weightG: Math.round(w * 1000) / 1000, sizeMm: m.sizeA, cardFound: rect.cardFound, createdAt: new Date().toISOString(), imageSha256: await sha256Hex(image) }, image);
+        await putRecord(rec);
+        location.hash = '#/record/' + rec.body.id;
+      } catch {
+        // storage full or blocked (private browsing), or the matcher failed: say so and let them try again
+        save.disabled = false;
+        form.append(err('The record could not be saved on this phone. Check that the browser is not in private mode and has free storage, then try again.'));
+      }
     });
     body.replaceChildren(
       h('p', {}, 'Step 2 of 2: check the crop, then enter the weight.'),
@@ -278,16 +287,23 @@ async function rescan(id: string) {
 
 async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: number, demoNote?: string, fromDemo = false) {
   screen('Result', busy('Matching against the pledge record…'));
-  const check = await verifyRecord(r);
-  const cv = await loadCv();
-  const pledged = document.createElement('canvas');
-  const img = await loadImage(r.image);
-  pledged.width = img.naturalWidth;
-  pledged.height = img.naturalHeight;
-  pledged.getContext('2d')?.drawImage(img, 0, 0);
-  const m = compare(cv, pledged, now, true);
-  const v = decide({ inliers: m.inliers, changedFraction: m.changedFraction, weightPledgedG: r.body.weightG, weightNowG });
-  showVerdict(r, v, m, now, weightNowG, check.ok, demoNote, fromDemo);
+  try {
+    const check = await verifyRecord(r);
+    const cv = await loadCv();
+    const pledged = document.createElement('canvas');
+    const img = await loadImage(r.image);
+    pledged.width = img.naturalWidth;
+    pledged.height = img.naturalHeight;
+    pledged.getContext('2d')?.drawImage(img, 0, 0);
+    const m = compare(cv, pledged, now, true);
+    const v = decide({ inliers: m.inliers, changedFraction: m.changedFraction, weightPledgedG: r.body.weightG, weightNowG });
+    showVerdict(r, v, m, now, weightNowG, check.ok, demoNote, fromDemo);
+  } catch {
+    // no verdict is better than a spinner that never ends: nothing was decided, so say that and offer the way back
+    screen('Result',
+      err('The comparison did not finish, so there is no result. Nothing was decided. Scan the piece again; if it keeps failing, send it to the appraiser.'),
+      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: fromDemo ? '#/demo' : '#/rescan/' + r.body.id }, 'Scan again'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')));
+  }
 }
 
 function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>, now: HTMLCanvasElement, weightNowG: number, sigOk: boolean, demoNote?: string, fromDemo = false) {
@@ -354,7 +370,8 @@ async function demo(which: '' | 'same' | 'swapped' | 'changed' = '') {
     const s = spec[which];
     if (!s) return;
     screen('Result', busy('Preparing the re-scan photo…'));
-    const { rect } = await prepare(await loadImage('./demo/' + s.file));
+    let rect: { canvas: HTMLCanvasElement; cardFound: boolean };
+    try { rect = (await prepare(await loadImage('./demo/' + s.file))).rect; } catch { screen('Demo', err('The demo could not load. Check the connection once, then it works offline.')); return; }
     const note = which === 'same' ? 'Demo: the vault packet holds the original ring.' : which === 'swapped' ? 'Demo: an insider swapped in a different ring.' : 'Demo: part of the ring was altered.';
     runCompare(rec, rect.canvas, s.weightG, note + ` (Synthetic demo photos: ${spec.source}.)`, true);
   };

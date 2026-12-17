@@ -1,6 +1,8 @@
 # 60-second demo
 
-Open https://svarna-saboot.vercel.app on a phone (or the local build).
+Open the local build of this branch on a phone. The public site (https://svarna-saboot.vercel.app) was, going by the
+repo history, deployed before the 18 Dec changes; use it only after it has been deployed again. To tell which build a phone has: a photo without the card must be
+refused at Pledge, and Match details must say "same piece at ≥ 40".
 
 | time | do | say |
 |---|---|---|
@@ -13,6 +15,11 @@ Open https://svarna-saboot.vercel.app on a phone (or the local build).
 | 0:52 | ← Home → **About and honest limits** | "Every flag goes to the appraiser; the app never decides alone. It does not test purity, and our accuracy so far is on synthetic photos only." |
 
 Before presenting, on the actual phone (not verifiable from the dev laptop):
-1. Open the link once on Wi-Fi, then turn on airplane mode and reopen it: the home screen must load.
+1. Open the link once on Wi-Fi and reload once (a phone that saw an older build keeps it cached until the reload). Run
+   the demo once so the 13 MB matcher is cached. Then turn on airplane mode and reopen it: the home screen must load
+   and the demo must reach a verdict.
 2. Run the demo once and tap हिंदी में सुनें: if the phone has no Hindi voice, install one (Android: Settings → Google TTS → Hindi).
-3. Print the reference card at 100 % and try one real pledge + re-scan with any ring.
+3. Print the reference card at 100 % and try one real pledge + re-scan with any ring. This has never been done: every
+   result so far comes from uploaded test images. If it does not give Same for the same ring twice in a row, demo with
+   the built-in demo and the files in demo-pictures/, and say that the camera path is not ready.
+4. Use good, even light. In a dim room the change check flags everything.

@@ -91,6 +91,12 @@ export function findMarkers(cv: CV, src: CV): { x: number; y: number }[] | null 
   const rest = pick.filter((p) => p !== tl && p !== br);
   if (rest.length !== 2) return null;
   const [tr, bl] = rest[0].x - rest[0].y > rest[1].x - rest[1].y ? [rest[0], rest[1]] : [rest[1], rest[0]];
+  // The card is wider than tall (marker centres 138 x 88 mm apart). If the "top" edge is the short one, the photo was
+  // taken with the phone turned a quarter (portrait), and mapping it as it stands stretches the piece: the same bangle
+  // then scored 14 and 0 points against its own pledge (18 Dec probe). Turn the order so the long edge is the top again.
+  // Which long edge ends up on top (a half turn) does not matter: the matcher is rotation-invariant (612 points at 180°).
+  const d = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.hypot(p.x - q.x, p.y - q.y);
+  if (d(tl, tr) + d(bl, br) < d(tr, br) + d(tl, bl)) return [bl, tl, tr, br];
   return [tl, tr, br, bl];
 }
 

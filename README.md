@@ -1,6 +1,13 @@
 # Svarna Saboot ("gold proof")
 
-A phone check for gold-loan vaults: was the ornament in the sealed packet swapped for a replica?
+Proof that the gold in the packet is the gold that was pledged.
+
+An offline phone check for gold-loan vaults: staff re-scan a pledged ornament at audit, branch transfer or release, and
+any flag goes to a human appraiser.
+
+**What this repo is.** The web prototype of the matching, weight and signed-record steps of our plan (days 2 and 3 of
+the deck's build plan), written as a phone web app so it can be tried from a link. It is not the Android app the deck
+describes. See "Deck and prototype" below for the differences.
 
 RBI's 2025 gold-loan Directions require an image of each ornament at pledge (para 27) and a check against it at release
 (para 36). Today that check is done by eye. Svarna Saboot records the pledge photo, size and weight, signs the record with
@@ -12,8 +19,17 @@ the phone's device key, and at audit or release compares a new photo and weight 
 
 The app never decides alone. Explanations come in English and Hindi, as text and read aloud.
 
-**Live demo:** https://svarna-saboot.vercel.app
-→ tap **Try the demo**.
+The three checks from the deck, and how far each one goes here:
+
+| check | in this prototype |
+|---|---|
+| Look | Keypoint match between the pledge photo and the re-scan. Decides Same or Replaced, and Changed with the area marked. |
+| Size | The printed card gives the scale, so both photos are measured in millimetres and shown side by side under Match details. The size does not change the verdict yet: our reading of the same piece varies by a few millimetres between photos (55.5 mm then 58.3 mm in demo step 1b). |
+| Weight | Staff type the scale reading. A gap over 0.02 g gives Replaced. |
+
+**Live demo:** https://svarna-saboot.vercel.app → tap **Try the demo**. Going by the repo history, that site was
+deployed before the 18 Dec changes in this branch (new matcher settings, photos without the card refused), so it does
+not behave like this code until it is deployed again.
 
 ## How it works
 - Mobile web app (PWA), all in the browser: camera via getUserMedia (file upload as fallback), OpenCV.js 5.0 (WASM)
@@ -89,9 +105,34 @@ What this does and does not show:
 - Change detection is the weak part: 2 of 48 unaltered re-shots were flagged Changed (strong lighting changes), so on
   real photos expect over-flagging, which sends more pieces to the appraiser, not fewer. Two real factory-identical pieces would be far harder; see the limits below.
 
+## Deck and prototype
+The submitted deck is the plan. This prototype covers part of it, and these are the differences:
+
+| deck | this prototype |
+|---|---|
+| Kotlin app with CameraX | Web app (TypeScript) in the phone's browser, camera through getUserMedia or a photo upload |
+| MobileNet on the NPU plus OpenCV keypoints | OpenCV.js keypoints (ORB + RANSAC) only. No neural network. |
+| Gemma 3 1B explains flags aloud | Fixed sentence templates in English and Hindi, read by the phone's own speech engine. No language model. |
+| Android Keystore signs in hardware | WebCrypto ECDSA key kept in the browser. Not hardware-backed. |
+| Close-ups at a locked angle, light tent | One photo on the printed card, with a frame guide. No angle lock, no motion sensors. |
+| Three checks: look, size, weight | Look and weight decide. Size is measured and shown, not judged (table above). |
+| Runs fully offline, camera permission only | Offline after the first visit, when the files are cached. Nothing is uploaded. |
+| Speed, battery and heat measured on the iQOO 16 | Not measured on any phone. Timings here are desktop Chromium. |
+| "We don't claim purity testing, or telling identical factory twins apart" | Same. One AI-generated lookalike pair is told apart in the demo pictures; that is one image pair, not a claim about twins. |
+| 60-second demo: pledge a ring, swap in a lookalike, Replaced, put the original back, Same | The built-in demo does this with photos. Doing it with a real ring on the printed card has not been tried. |
+
 ## Honest limits (also on the app's About screen)
 - It does not test purity: a plated replica of the same design and weight needs the appraiser's tests.
 - It does not claim to tell two identical factory-made pieces apart.
+- Size is shown, not judged: the verdict comes from the look and the weight.
+- The weight is typed in by staff. The app does not read the scale, so it trusts the number it is given.
+- A photo without the card is refused. Tried 18 Dec on 46 jewellery photos with no card (16 Commons, 25 catalog, 3 AI,
+  2 other images) and on two crops that cut off part of the card: all refused. A photo of a cluttered desk taken with a
+  phone has not been tried.
+- Dim light breaks the change check. The same re-scan darkened to 65 % brightness still gave Same; at 45 % the whole
+  card read as changed, which gives Changed for a genuine piece.
+- A photo taken with the phone upright used to make the genuine piece read as Replaced (14 and 0 points). Fixed 18 Dec
+  in src/card.ts: the card is now turned by its long edge (606 and 624 points on the same photo, tests/flow.spec.ts).
 - It needs the same pose: the same bangle in a different catalog photo matched in 1 of 50 pairs.
 - It can miss the real piece: 13 of 50 simulated re-shots of the same catalog photo were not called Same.
 - The photo does not catch a change of tint: a brass recolour of the same shape matched (2 of 2). Only the weight catches it.

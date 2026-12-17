@@ -16,9 +16,9 @@ export const CONFIG = {
   sameMinInliers: 40,
   /** Share of the ornament's area that differs after alignment, at or above this: "Changed". Set from the M3 table. */
   changedMinFraction: 0.03,
-  /** ORB corner threshold (OpenCV default 20). 5 finds corners on smooth gold. At 5 with threshold 40, 37 of 50
-   * simulated re-shots of catalog bangle photos (9 designs) are called Same (test-data/ext/results.json). The earlier
-   * figure of 21 of 50 at fastThreshold 20 was reported during the sweep, but its raw rows were overwritten: UNVERIFIED.
+  /** ORB corner threshold (OpenCV default 20). 5 finds corners on smooth gold. Measured 18 Dec with scripts/sweep.mjs
+   * (both settings in test-data/ext/sweep.json): of 50 simulated re-shots of catalog bangle photos (9 designs), 21 reach
+   * the old threshold (24) at fastThreshold 20 and 38 reach 40 at fastThreshold 5 (37 called Same, 1 Changed).
    * No different piece scores above 31, except a same-shape brass recolour, which scores 476 to 585 (called Same). */
   orbFastThreshold: 5,
   /** Contrast boost before ORB (CLAHE clip limit; 0 = off). */

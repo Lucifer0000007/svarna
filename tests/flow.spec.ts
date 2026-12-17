@@ -15,6 +15,33 @@ test('M2: a synthetic photo is cropped and rescaled to the card frame', async ({
   expect(r).toEqual({ cardFound: true, w: 440, h: 368 });
 });
 
+test('a photo taken with the phone upright (card turned a quarter) still matches its own pledge', async ({ page }) => {
+  await page.goto('');
+  const r = await page.evaluate(async () => {
+    const s = (globalThis as any).__svarna;
+    const cv = await s.loadCv();
+    const load = async (u: string) => { const i = new Image(); i.src = u; await i.decode(); return i; };
+    const pledge = s.rectify(cv, await load('./demo/pledge.jpg'));
+    const img = await load('./demo/same.jpg');
+    const out: Record<string, number> = {};
+    for (const [name, turn] of [['quarter', Math.PI / 2], ['threeQuarter', -Math.PI / 2]] as const) {
+      const c = document.createElement('canvas');
+      c.width = img.naturalHeight;
+      c.height = img.naturalWidth;
+      const x = c.getContext('2d')!;
+      x.translate(c.width / 2, c.height / 2);
+      x.rotate(turn);
+      x.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+      const re = s.rectify(cv, c);
+      if (!re.cardFound) { out[name] = -1; continue; }
+      out[name] = s.compare(cv, pledge.canvas, re.canvas, false).inliers;
+    }
+    return { out, need: s.CONFIG.sameMinInliers };
+  });
+  expect(r.out.quarter).toBeGreaterThanOrEqual(r.need);
+  expect(r.out.threeQuarter).toBeGreaterThanOrEqual(r.need);
+});
+
 test('M4 + M6 + M7: demo mode gives Same, Replaced (with weight gap) and Changed, with Hindi text', async ({ page }) => {
   await page.goto('');
   await page.getByRole('link', { name: /Try the demo/ }).click();
