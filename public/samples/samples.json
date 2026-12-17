@@ -1,0 +1,526 @@
+[
+ {
+  "code": "A-01",
+  "name": "Carved bangle",
+  "kind": "bangle",
+  "weightG": 12.4,
+  "pledge": "gemini/1a_pledge.jpg",
+  "credit": "AI-generated illustrative image (Gemini)",
+  "rescans": [
+   {
+    "label": "Same photo",
+    "file": "gemini/1b_same_piece.jpg",
+    "weightG": 12.4,
+    "expected": "same"
+   },
+   {
+    "label": "Same photo, +0.01 g",
+    "file": "gemini/1b_same_piece.jpg",
+    "weightG": 12.41,
+    "expected": "same"
+   },
+   {
+    "label": "Same photo, 0.30 g lighter",
+    "file": "gemini/1b_same_piece.jpg",
+    "weightG": 12.1,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike bangle",
+    "file": "gemini/1c_lookalike_bangle.jpg",
+    "weightG": 12.4,
+    "expected": "replaced"
+   },
+   {
+    "label": "Brass copy, 1.20 g lighter",
+    "file": "gemini/1d_brass_copy.jpg",
+    "weightG": 11.2,
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "gemini/1e_altered.jpg",
+    "weightG": 12.4,
+    "expected": "changed"
+   },
+   {
+    "label": "Photo without card",
+    "file": "gemini/3a_no_card.jpg",
+    "weightG": 12.4,
+    "expected": "refused"
+   }
+  ]
+ },
+ {
+  "code": "B-02",
+  "name": "Gold ring with red stone",
+  "kind": "ring",
+  "weightG": 3.46,
+  "pledge": "commons/piece01_pledge.jpg",
+  "credit": "Photo: Sujit kumar, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Gold_Ring.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece01_re1.jpg",
+    "weightG": 3.46,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece01_re2.jpg",
+    "weightG": 3.46,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece01_re1.jpg",
+    "weightG": 3.16,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece02_pledge.jpg",
+    "weightG": 3.46,
+    "credit": "Photo: Billjones94, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece02_re1.jpg",
+    "weightG": 3.46,
+    "credit": "Photo: Billjones94, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece01_altered.jpg",
+    "weightG": 3.46,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "C-03",
+  "name": "Ruby ring, 22 k gold",
+  "kind": "ring",
+  "weightG": 4.85,
+  "pledge": "commons/piece02_pledge.jpg",
+  "credit": "Photo: Billjones94, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Burmese_ruby_gemstone,_within_a_22k_gold_ring,_in_West_Bengal,_India,_photographed_by_Yogabrata_Chakraborty,_on_May_6,_2023.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece02_re1.jpg",
+    "weightG": 4.85,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece02_re2.jpg",
+    "weightG": 4.85,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece02_re1.jpg",
+    "weightG": 4.55,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece01_pledge.jpg",
+    "weightG": 4.85,
+    "credit": "Photo: Sujit kumar, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece01_re1.jpg",
+    "weightG": 4.85,
+    "credit": "Photo: Sujit kumar, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece02_altered.jpg",
+    "weightG": 4.85,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "D-04",
+  "name": "Jhumka, star top",
+  "kind": "earring",
+  "weightG": 6.3,
+  "pledge": "commons/piece03_pledge.jpg",
+  "credit": "Photo: SpeakingArch, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Gold_Jhumka,_dogra_culture,_Jammu.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece03_re1.jpg",
+    "weightG": 6.3,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece03_re2.jpg",
+    "weightG": 6.3,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece03_re1.jpg",
+    "weightG": 6.0,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece04_pledge.jpg",
+    "weightG": 6.3,
+    "credit": "Photo: SpeakingArch, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece04_re1.jpg",
+    "weightG": 6.3,
+    "credit": "Photo: SpeakingArch, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece03_altered.jpg",
+    "weightG": 6.3,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "E-05",
+  "name": "Jhumka, red bead fringe",
+  "kind": "earring",
+  "weightG": 7.15,
+  "pledge": "commons/piece04_pledge.jpg",
+  "credit": "Photo: SpeakingArch, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Dogri_Jhumka,_Dogra_culture,_Jammu.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece04_re1.jpg",
+    "weightG": 7.15,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece04_re2.jpg",
+    "weightG": 7.15,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece04_re1.jpg",
+    "weightG": 6.85,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece03_pledge.jpg",
+    "weightG": 7.15,
+    "credit": "Photo: SpeakingArch, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece03_re1.jpg",
+    "weightG": 7.15,
+    "credit": "Photo: SpeakingArch, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece04_altered.jpg",
+    "weightG": 7.15,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "F-06",
+  "name": "Plain domed gold band",
+  "kind": "ring",
+  "weightG": 5.2,
+  "pledge": "commons/piece07_pledge.jpg",
+  "credit": "Photo: W.carter, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Plain_18K_domed_gold_ring.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece07_re1.jpg",
+    "weightG": 5.2,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece07_re2.jpg",
+    "weightG": 5.2,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece07_re1.jpg",
+    "weightG": 4.9,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece08_pledge.jpg",
+    "weightG": 5.2,
+    "credit": "Photo: Arvind, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece08_re1.jpg",
+    "weightG": 5.2,
+    "credit": "Photo: Arvind, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece07_altered.jpg",
+    "weightG": 5.2,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "G-07",
+  "name": "Gold band, carat mark",
+  "kind": "ring",
+  "weightG": 4.6,
+  "pledge": "commons/piece08_pledge.jpg",
+  "credit": "Photo: Arvind, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Gold_ring_with_carat_inscription.jpeg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece08_re1.jpg",
+    "weightG": 4.6,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece08_re2.jpg",
+    "weightG": 4.6,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece08_re1.jpg",
+    "weightG": 4.3,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece07_pledge.jpg",
+    "weightG": 4.6,
+    "credit": "Photo: W.carter, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece07_re1.jpg",
+    "weightG": 4.6,
+    "credit": "Photo: W.carter, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece08_altered.jpg",
+    "weightG": 4.6,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "H-08",
+  "name": "Black opal ring with diamond",
+  "kind": "ring",
+  "weightG": 4.12,
+  "pledge": "commons/piece09_pledge.jpg",
+  "credit": "Photo: Danmekis, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_Opal_Ring_with_Diamond.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece09_re1.jpg",
+    "weightG": 4.12,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece09_re2.jpg",
+    "weightG": 4.12,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece09_re1.jpg",
+    "weightG": 3.82,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece10_pledge.jpg",
+    "weightG": 4.12,
+    "credit": "Photo: Danmekis, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece10_re1.jpg",
+    "weightG": 4.12,
+    "credit": "Photo: Danmekis, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece09_altered.jpg",
+    "weightG": 4.12,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "I-09",
+  "name": "Opal ring",
+  "kind": "ring",
+  "weightG": 3.95,
+  "pledge": "commons/piece10_pledge.jpg",
+  "credit": "Photo: Danmekis, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Opal_Ring.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece10_re1.jpg",
+    "weightG": 3.95,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece10_re2.jpg",
+    "weightG": 3.95,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece10_re1.jpg",
+    "weightG": 3.65,
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, pledge photo",
+    "file": "commons/piece09_pledge.jpg",
+    "weightG": 3.95,
+    "credit": "Photo: Danmekis, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Lookalike piece, re-shot",
+    "file": "commons/piece09_re1.jpg",
+    "weightG": 3.95,
+    "credit": "Photo: Danmekis, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece10_altered.jpg",
+    "weightG": 3.95,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "J-10",
+  "name": "Chandbali earrings",
+  "kind": "earring",
+  "weightG": 9.4,
+  "pledge": "commons/piece11_pledge.jpg",
+  "credit": "Photo: Salil Kumar Mukherjee, Wikimedia Commons, CC BY-SA 4.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:Chandbali_Earrings.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece11_re1.jpg",
+    "weightG": 9.4,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece11_re2.jpg",
+    "weightG": 9.4,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece11_re1.jpg",
+    "weightG": 9.1,
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece11_altered.jpg",
+    "weightG": 9.4,
+    "expected": "changed"
+   }
+  ]
+ },
+ {
+  "code": "K-11",
+  "name": "Chain with locket",
+  "kind": "pendant",
+  "weightG": 11.3,
+  "pledge": "commons/piece14_pledge.jpg",
+  "credit": "Photo: Bhaskaranaidu, Wikimedia Commons, CC BY-SA 3.0; placed on a reference card and re-shot in software",
+  "source": "https://commons.wikimedia.org/wiki/File:A_chain_with_locket.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "rescans": [
+   {
+    "label": "Same piece, re-shot 1",
+    "file": "commons/piece14_re1.jpg",
+    "weightG": 11.3,
+    "expected": "same"
+   },
+   {
+    "label": "Same piece, re-shot 2",
+    "file": "commons/piece14_re2.jpg",
+    "weightG": 11.3,
+    "expected": "same"
+   },
+   {
+    "label": "Same re-shot 1, 0.30 g lighter",
+    "file": "commons/piece14_re1.jpg",
+    "weightG": 11.0,
+    "expected": "replaced"
+   },
+   {
+    "label": "Altered",
+    "file": "commons/piece14_altered.jpg",
+    "weightG": 11.3,
+    "expected": "changed"
+   }
+  ]
+ }
+]

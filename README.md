@@ -43,6 +43,10 @@ not behave like this code until it is deployed again.
   Android hardware-Keystore version is later work). Every record is verified when opened; the Debug panel can edit a
   stored record to show the "signature invalid" state. Records export as JSON or as a QR (details + photo hash).
 
+**Sample vault:** in the app, **Sample vault** (home screen) pledges 11 ready-made ornaments (codes A-01 to K-11: our
+AI-generated carved bangle and 10 free-licence Commons pieces) into Records, with re-scan photos to tap, a gallery and
+download links. See `demo-pictures/README.md`. Photos are in `public/samples/` (about 4.6 MB, precached for offline use).
+
 ## Run it
 ```
 npm install

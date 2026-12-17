@@ -174,3 +174,11 @@ details[open] { padding-bottom: var(--s3); }
   .spin { animation: none; border-top-color: var(--ink); border-right-color: var(--ink); }
   .btn:active { transform: none; }
 }
+
+/* sample vault: photo grid */
+.thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin: var(--s4) 0; }
+.thumb { margin: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.thumb > a:first-child, .thumb > div { display: flex; flex-direction: column; gap: var(--s2); color: var(--ink); text-decoration: none; }
+.thumb figcaption { display: flex; flex-direction: column; font-size: .9rem; }
+.thumb small, .records .credit { color: var(--ink-2); font-size: .8rem; }
+.thumb > a.small { min-height: 44px; display: flex; align-items: center; }

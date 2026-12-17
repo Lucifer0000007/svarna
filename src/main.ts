@@ -117,6 +117,7 @@ function home() {
       h('a', { class: 'tile', href: '#/pledge' }, h('b', {}, '1 · Pledge'), h('span', {}, 'Photograph, weigh, sign')),
       h('a', { class: 'tile', href: '#/rescan' }, h('b', {}, '2 · Re-scan'), h('span', {}, 'Audit or release check')),
       h('a', { class: 'tile', href: '#/records' }, h('b', {}, 'Records'), h('span', {}, 'Signed, on this phone')),
+      h('a', { class: 'tile', href: '#/samples' }, h('b', {}, 'Sample vault'), h('span', {}, 'Ready-made pledged ornaments to compare')),
       h('a', { class: 'tile', href: '#/card' }, h('b', {}, 'Reference card'), h('span', {}, 'Print at 100%')),
     ),
     h('a', { class: 'about-link', href: '#/about' }, 'About and honest limits →'),
@@ -285,7 +286,8 @@ async function rescan(id: string) {
   }));
 }
 
-async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: number, demoNote?: string, fromDemo = false) {
+interface Back { href: string; text: string }
+async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: number, demoNote?: string, back?: Back) {
   screen('Result', busy('Matching against the pledge record…'));
   try {
     const check = await verifyRecord(r);
@@ -297,16 +299,16 @@ async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: n
     pledged.getContext('2d')?.drawImage(img, 0, 0);
     const m = compare(cv, pledged, now, true);
     const v = decide({ inliers: m.inliers, changedFraction: m.changedFraction, weightPledgedG: r.body.weightG, weightNowG });
-    showVerdict(r, v, m, now, weightNowG, check.ok, demoNote, fromDemo);
+    showVerdict(r, v, m, now, weightNowG, check.ok, demoNote, back);
   } catch {
     // no verdict is better than a spinner that never ends: nothing was decided, so say that and offer the way back
     screen('Result',
       err('The comparison did not finish, so there is no result. Nothing was decided. Scan the piece again; if it keeps failing, send it to the appraiser.'),
-      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: fromDemo ? '#/demo' : '#/rescan/' + r.body.id }, 'Scan again'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')));
+      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: back ? back.href : '#/rescan/' + r.body.id }, 'Scan again'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')));
   }
 }
 
-function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>, now: HTMLCanvasElement, weightNowG: number, sigOk: boolean, demoNote?: string, fromDemo = false) {
+function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>, now: HTMLCanvasElement, weightNowG: number, sigOk: boolean, demoNote?: string, back?: Back) {
   const names = { same: 'Same', changed: 'Changed', replaced: 'Replaced' } as const;
   const text: Record<Lang, string> = { en: explain(v, 'en', r.body.label), hi: explain(v, 'hi', r.body.label) };
   const sayBtn = (lang: Lang, label: string) => h('button', { class: 'btn ghost', 'data-testid': 'speak-' + lang, onclick: () => { if (!speak(text[lang], lang)) alert('This browser has no speech engine.'); } }, lbl('🔊', 'sound', label));
@@ -332,7 +334,7 @@ function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>,
         h('dt', {}, 'Area that differs'), h('dd', {}, m.changedFraction == null ? 'not aligned' : `${(m.changedFraction * 100).toFixed(1)} % (changed at ≥ ${CONFIG.changedMinFraction * 100} %)`),
         h('dt', {}, 'Size on card'), h('dd', {}, `${m.sizeA.w}×${m.sizeA.h}\u00a0mm → ${m.sizeB.w}×${m.sizeB.h}\u00a0mm`))),
     h('div', { class: 'row' },
-      fromDemo ? h('a', { class: 'btn primary', href: '#/demo' }, '↺ Try another photo') : h('a', { class: 'btn primary', href: '#/rescan/' + r.body.id }, 'Scan another photo'),
+      back ? h('a', { class: 'btn primary', href: back.href }, back.text) : h('a', { class: 'btn primary', href: '#/rescan/' + r.body.id }, 'Scan another photo'),
       h('a', { class: 'btn ghost', href: '#/record/' + r.body.id }, 'Open the record'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')),
   );
 }
@@ -373,7 +375,7 @@ async function demo(which: '' | 'same' | 'swapped' | 'changed' = '') {
     let rect: { canvas: HTMLCanvasElement; cardFound: boolean };
     try { rect = (await prepare(await loadImage('./demo/' + s.file))).rect; } catch { screen('Demo', err('The demo could not load. Check the connection once, then it works offline.')); return; }
     const note = which === 'same' ? 'Demo: the vault packet holds the original ring.' : which === 'swapped' ? 'Demo: an insider swapped in a different ring.' : 'Demo: part of the ring was altered.';
-    runCompare(rec, rect.canvas, s.weightG, note + ` (Synthetic demo photos: ${spec.source}.)`, true);
+    runCompare(rec, rect.canvas, s.weightG, note + ` (Synthetic demo photos: ${spec.source}.)`, { href: '#/demo', text: '↺ Try another photo' });
   };
   if (which) return run(which);
   screen('Demo',
@@ -384,12 +386,127 @@ async function demo(which: '' | 'same' | 'swapped' | 'changed' = '') {
       h('button', { class: 'btn primary alt', 'data-testid': 'demo-swapped', onclick: pick('swapped') }, '⇄ A swapped ring', h('small', {}, `${spec.swapped.weightG.toFixed(2)} g on the scale`)),
       spec.changed ? h('button', { class: 'btn ghost', 'data-testid': 'demo-changed', onclick: pick('changed') }, '✎ The ring, altered', h('small', {}, `${spec.changed.weightG.toFixed(2)} g on the scale`)) : null),
     h('p', { class: 'small' }, 'Demo photos are synthetic: ' + spec.source + '.'),
+    h('a', { class: 'about-link', href: '#/samples' }, 'Sample vault: more pledged ornaments to compare →'),
+  );
+}
+
+// ---------- sample vault ----------
+// Ready-made pledged ornaments (public/samples, built by scripts/make-samples.py) so the compare can be shown without
+// jewellery or a printed card. Pledges go through the same signRecord path as a real pledge; the photos are in the
+// gallery and each has a Download link, so they can also be uploaded by hand on #/rescan.
+interface SampleRescan { label: string; file: string; weightG: number; expected: string; credit?: string }
+interface SampleOrnament { code: string; name: string; kind: string; weightG: number; pledge: string; credit: string; source?: string; rescans: SampleRescan[] }
+const sampleId = (code: string) => 'SAMPLE-' + code;
+const sampleLabel = (o: SampleOrnament) => `${o.code} · ${o.name}`;
+const samplePhoto = (f: string) => './samples/' + f;
+const sampleFileName = (code: string, label: string) => code + '_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
+const wtText = (g: number) => g.toFixed(2) + ' g (example weight)';
+async function loadSamples(): Promise<SampleOrnament[]> { return (await fetch('./samples/samples.json')).json(); }
+
+async function pledgeSample(o: SampleOrnament) {
+  const { rect } = await prepare(await loadImage(samplePhoto(o.pledge)));
+  if (!rect.cardFound) throw new Error('no-card');
+  const image = toJpeg(rect.canvas);
+  const m = compare(await loadCv(), rect.canvas, rect.canvas, false);
+  const rec = await signRecord({ id: sampleId(o.code), label: sampleLabel(o), weightG: o.weightG, sizeMm: m.sizeA, cardFound: true, createdAt: new Date().toISOString(), imageSha256: await sha256Hex(image) }, image);
+  rec.demo = true;
+  await putRecord(rec);
+}
+
+const creditLine = (credit: string, source?: string) => h('small', { class: 'credit' }, credit, source ? ' · ' : null, source ? h('a', { href: source, target: '_blank', rel: 'noopener' }, 'source') : null);
+
+async function samplesHome(force = false) {
+  screen('Sample vault', busy('Loading…'));
+  let list: SampleOrnament[];
+  try { list = await loadSamples(); } catch { screen('Sample vault', err('The samples could not load. Check the connection once, then they work offline.')); return; }
+  const have = new Set<string>();
+  for (const r of await listRecords()) if (r.body.id.startsWith('SAMPLE-') && (await verifyRecord(r)).ok) have.add(r.body.id);
+  const todo = list.filter((o) => force || !have.has(sampleId(o.code)));
+  const status = h('p', { class: 'busy', role: 'status', 'data-testid': 'vault-status' });
+  const btn = h('button', { class: todo.length && !force ? 'btn primary' : 'btn ghost', 'data-testid': 'load-vault', onclick: async () => {
+    btn.disabled = true;
+    try {
+      let n = 0;
+      for (const o of todo) { status.textContent = `Pledging ${o.code} · ${o.name} (${++n} of ${todo.length})…`; await pledgeSample(o); }
+    } catch { screen('Sample vault', err('The sample vault could not be loaded. Check that the browser is not in private mode and has free storage, then try again.'), h('a', { class: 'btn primary', href: '#/samples' }, 'Try again')); return; }
+    samplesHome();
+  } }, force ? 'Reload samples' : todo.length === list.length ? 'Load sample vault' : `Load sample vault (${todo.length} missing)`);
+  const all = todo.length === 0;
+  screen('Sample vault',
+    h('p', {}, 'Ready-made pledged ornaments. Load them into Records (signed with this phone’s key, like a real pledge), open an ornament, then tap a re-scan photo to run the real comparison. Every photo can also be downloaded and uploaded by hand under Re-scan.'),
+    all ? h('p', { class: 'ok', role: 'status', 'data-testid': 'vault-loaded' }, `✓ ${list.length} sample ornaments are in Records.`) : null,
+    h('div', { class: 'row' }, all ? h('button', { class: 'btn ghost', 'data-testid': 'reload-vault', onclick: () => samplesHome(true) }, 'Reload samples') : btn),
+    status,
+    h('ul', { class: 'records' }, ...list.map((o) => h('li', {}, h('a', { href: '#/samples/' + o.code, 'data-testid': 'sample-' + o.code },
+      h('img', { src: samplePhoto(o.pledge), alt: '', width: 72, height: 60 }),
+      h('span', {}, h('b', {}, `${o.code} · ${o.name}`), h('small', {}, wtText(o.weightG)), creditLine(o.credit)))))),
+    h('div', { class: 'row' }, h('a', { class: 'btn ghost', href: '#/samples/gallery' }, 'Gallery of all photos'), h('a', { class: 'btn ghost', href: '#/records' }, 'Records')),
+  );
+  if (force) { btn.click(); }
+}
+
+function photoTile(code: string, label: string, file: string, weightG: number | null, href?: string, credit?: string, testid?: string) {
+  const pic = h('img', { src: samplePhoto(file), alt: `${code} ${label}`, loading: 'eager' });
+  const cap = h('figcaption', {}, h('b', {}, label), weightG == null ? null : h('small', {}, wtText(weightG)), credit ? creditLine(credit) : null);
+  return h('figure', { class: 'thumb' },
+    href ? h('a', { href, 'data-testid': testid }, pic, cap) : h('div', {}, pic, cap),
+    h('a', { class: 'small', href: samplePhoto(file), download: sampleFileName(code, label) }, 'Download'));
+}
+
+async function sampleOrnament(code: string) {
+  screen('Sample vault', busy('Loading…'));
+  let list: SampleOrnament[];
+  try { list = await loadSamples(); } catch { screen('Sample vault', err('The samples could not load. Check the connection once, then they work offline.')); return; }
+  const o = list.find((x) => x.code === code);
+  if (!o) { screen('Sample vault', err('No such sample ornament.'), h('a', { class: 'btn primary', href: '#/samples' }, 'Sample vault')); return; }
+  const rec = await getRecord(sampleId(code));
+  screen(sampleLabel(o),
+    rec ? h('p', { class: 'ok', role: 'status' }, `✓ Pledged at ${wtText(o.weightG)}. Tap a re-scan photo to compare it with the pledge.`)
+      : h('p', { class: 'bad', role: 'alert' }, 'This ornament is not pledged yet. ', h('a', { href: '#/samples' }, 'Load the sample vault'), ' first.'),
+    h('div', { class: 'thumbs' },
+      photoTile(code, 'Pledge photo', o.pledge, o.weightG),
+      ...o.rescans.map((r, i) => photoTile(code, r.label, r.file, r.weightG, `#/samples/${o.code}/${i}`, r.credit, 'rescan-' + i))),
+    h('p', { class: 'small' }, o.credit, o.source ? ' · ' : null, o.source ? h('a', { href: o.source, target: '_blank', rel: 'noopener' }, 'source') : null, '. Weights are examples chosen for the demo, not real scale readings.'),
+    h('div', { class: 'row' }, rec ? h('a', { class: 'btn ghost', href: '#/record/' + rec.body.id }, 'Open the record') : null, h('a', { class: 'btn ghost', href: '#/samples' }, 'All sample ornaments')),
+  );
+}
+
+async function sampleRun(code: string, i: number) {
+  screen('Result', busy('Preparing the re-scan photo…'));
+  const back = { href: '#/samples/' + code, text: 'Back to ' + code };
+  let o: SampleOrnament | undefined;
+  try { o = (await loadSamples()).find((x) => x.code === code); } catch { /* handled below */ }
+  const r = o?.rescans[i];
+  if (!o || !r) { screen('Sample vault', err('No such sample photo.'), h('a', { class: 'btn primary', href: '#/samples' }, 'Sample vault')); return; }
+  const rec = await getRecord(sampleId(code));
+  if (!rec) { screen('Sample vault', err('This ornament is not pledged yet. Load the sample vault first.'), h('a', { class: 'btn primary', href: '#/samples' }, 'Sample vault')); return; }
+  let rect: { canvas: HTMLCanvasElement; cardFound: boolean };
+  try { rect = (await prepare(await loadImage(samplePhoto(r.file)))).rect; } catch { screen('Sample vault', err('The photo could not load. Check the connection once, then it works offline.'), h('a', { class: 'btn primary', href: back.href }, back.text)); return; }
+  if (!rect.cardFound) { screen('Result', ...noCard(rect.canvas, () => { location.hash = back.href; }), h('a', { class: 'btn ghost', href: back.href }, back.text)); return; }
+  runCompare(rec, rect.canvas, r.weightG, `Sample vault: ${sampleLabel(o)}, “${r.label}” at ${wtText(r.weightG)}. ${r.credit ?? o.credit}.`, back);
+}
+
+async function sampleGallery() {
+  screen('Gallery', busy('Loading…'));
+  let list: SampleOrnament[];
+  try { list = await loadSamples(); } catch { screen('Gallery', err('The samples could not load. Check the connection once, then they work offline.')); return; }
+  screen('Gallery',
+    h('p', {}, 'Every sample photo, for showing or downloading. Each ornament has one pledge photo and the re-scan photos used above.'),
+    ...list.flatMap((o) => [
+      h('h2', {}, sampleLabel(o)),
+      h('p', { class: 'small' }, o.credit),
+      h('div', { class: 'thumbs', 'data-testid': 'gallery-' + o.code },
+        photoTile(o.code, 'Pledge photo', o.pledge, o.weightG),
+        ...o.rescans.map((r) => photoTile(o.code, r.label, r.file, r.weightG, undefined, r.credit))),
+    ]),
+    h('a', { class: 'btn primary', href: '#/samples' }, 'Sample vault'),
   );
 }
 
 // ---------- router ----------
 function route() {
-  const [, a = '', b = ''] = (location.hash || '#/').split('/');
+  const [, a = '', b = '', c = ''] = (location.hash || '#/').split('/');
+  if (a === 'samples') return b === 'gallery' ? sampleGallery() : b && c ? sampleRun(decodeURIComponent(b), Number(c)) : b ? sampleOrnament(decodeURIComponent(b)) : samplesHome();
   if (a === 'demo') return demo(b as '' | 'same' | 'swapped' | 'changed');
   if (a === 'pledge') return pledge();
   if (a === 'records') return records();

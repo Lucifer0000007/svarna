@@ -51,6 +51,16 @@ These photos are CaratLane's. Don't put them in the submitted deck or show them 
 "Take the photo again", and does not sign or compare. Tried on 46 jewellery photos without a card and on two crops of
 1b that cut off part of the card: all refused. An ordinary cluttered phone photo has not been tried.
 
+## Sample vault (no printed card, no files to carry)
+The app has a built-in **Sample vault** (home screen, or the link under the demo): 11 pre-pledged ornaments with codes
+A-01 to K-11. Tap **Load sample vault** once (signs them with this phone's key into Records; reloading does not
+duplicate), open an ornament, and tap a re-scan photo to run the real comparison and see the verdict. Every photo has a
+**Download** link and the **Gallery** shows them all with code and label, so a photo can also be shown on a screen or
+uploaded by hand under Re-scan. A-01 is the carved bangle from `1_carved_bangle` plus `3_no_card` (AI-generated, labelled
+so); B-02 to K-11 are free-licence Wikimedia Commons pieces, credited on screen. Weights are examples, not scale readings.
+The expected verdicts are listed in `public/samples/samples.json` and checked by `tests/samples.spec.ts`; rebuild the
+folder with `scripts/make-samples.py`. Only these images are published: nothing from `2_plain_bangle` or `test-data/ext`.
+
 ## Other files
 - `0_print_this_reference_card.svg`: print it at 100 % (no "fit to page"). It must measure 15 cm by 10 cm on paper. A
   live demo with the phone camera needs the printed card.
