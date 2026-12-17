@@ -10,12 +10,16 @@ export const CONFIG = {
   /** Weight tolerance in grams: a gap above this is reported (PROMPT.md: 0.02 g, configurable). */
   weightTolG: 0.02,
   /** RANSAC inliers at or above this: the same piece. Set 18 Dec from scripts/sweep.mjs on both test sets (was 24 with
-   * fastThreshold 20): leaves 9 inliers of margin over the closest different piece (a near-identical twin, 31). */
+   * fastThreshold 20), so it is an in-sample choice. The closest different piece is one AI-generated twin image, two
+   * simulated re-shots scoring 27 and 31. Genuine same-piece re-shots also score in that range (12 to 39 for 7 of the 50
+   * catalog pairs), so no threshold separates them on this data; 40 errs towards "Replaced", which goes to the appraiser. */
   sameMinInliers: 40,
   /** Share of the ornament's area that differs after alignment, at or above this: "Changed". Set from the M3 table. */
   changedMinFraction: 0.03,
-  /** ORB corner threshold (OpenCV default 20). 5 finds corners on smooth, plain gold: plain-bangle re-shots matched
-   * 21/50 at 20 and 37/50 called Same at threshold 40 (sweep 18 Dec), with no different piece scoring above 31. */
+  /** ORB corner threshold (OpenCV default 20). 5 finds corners on smooth gold. At 5 with threshold 40, 37 of 50
+   * simulated re-shots of catalog bangle photos (9 designs) are called Same (test-data/ext/results.json). The earlier
+   * figure of 21 of 50 at fastThreshold 20 was reported during the sweep, but its raw rows were overwritten: UNVERIFIED.
+   * No different piece scores above 31, except a same-shape brass recolour, which scores 476 to 585 (called Same). */
   orbFastThreshold: 5,
   /** Contrast boost before ORB (CLAHE clip limit; 0 = off). */
   claheClip: 0,

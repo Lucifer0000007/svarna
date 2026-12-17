@@ -32,6 +32,9 @@ function screen(title: string, ...kids: Child[]) {
   );
   window.scrollTo(0, 0);
 }
+/** Button label with a drawn icon. The emoji stays in the text (so the control's name is unchanged) but is not painted:
+ * emoji fonts differ per phone and one of them rendered as a broken glyph. */
+const lbl = (emoji: string, icon: string, text: string) => h('span', { class: 'lbl' }, h('span', { class: 'ico i-' + icon }, emoji + ' '), text);
 const busy = (text: string) => h('p', { class: 'busy', role: 'status' }, h('span', { class: 'spin', 'aria-hidden': 'true' }), text);
 const err = (text: string) => h('p', { class: 'err', role: 'alert' }, text);
 const uid = () => 'P-' + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase();
@@ -54,16 +57,21 @@ function capture(onPhoto: (img: HTMLCanvasElement | HTMLImageElement) => void): 
     const f = file.files?.[0];
     if (!f) return;
     const url = URL.createObjectURL(f);
-    try { onPhoto(await loadImage(url)); } finally { URL.revokeObjectURL(url); }
+    box.querySelector('.err')?.remove();
+    let img: HTMLImageElement | null = null;
+    // a file the browser cannot decode (HEIC from some galleries, a broken download) used to fail with no message
+    try { img = await loadImage(url); } catch { box.append(err('This file could not be opened as a photo. Choose a JPG or PNG.')); } finally { URL.revokeObjectURL(url); file.value = ''; }
+    if (img) onPhoto(img);
   });
-  const camBtn = h('button', { class: 'btn', onclick: () => startCam() }, '📷 Use camera');
-  const upBtn = h('label', { class: 'btn ghost' }, '🖼 Upload photo', file);
+  const camBtn = h('button', { class: 'btn primary', onclick: () => startCam() }, lbl('📷', 'camera', 'Use camera'));
+  const upBtn = h('label', { class: 'btn ghost' }, lbl('🖼', 'image', 'Upload photo'), file);
   box.append(h('p', { class: 'hint' }, 'Put the ornament inside the box on the printed reference card, so all four corner squares are in the photo.'), h('div', { class: 'row' }, camBtn, upBtn));
   let stream: MediaStream | null = null;
   async function startCam() {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
     } catch {
+      box.querySelector('.err')?.remove();
       box.append(err('The camera is not available here. Upload a photo instead.'));
       return;
     }
@@ -85,12 +93,13 @@ function capture(onPhoto: (img: HTMLCanvasElement | HTMLImageElement) => void): 
 }
 
 /** No card in the photo: refuse to pledge or compare. Without the card the crop, scale and size check are guesses, and a
- * card-less re-scan was measured scoring "Same" against a carded pledge (live test, 18 Dec). */
+ * card-less re-scan scored "Same" against a carded pledge on the pre-patch live site (18 Dec; the only record left is the
+ * screenshot test-data/ext/live-shots/C2.png, which is not in git). */
 function noCard(photo: HTMLCanvasElement, retry: () => void): HTMLElement[] {
   return [
     h('figure', {}, photo, h('figcaption', {}, 'Your photo')),
     h('p', { class: 'bad', role: 'alert', 'data-testid': 'no-card' }, '✗ No reference card found. Put the ornament on the printed card and take the photo again so all four corner squares are in view.'),
-    h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: retry }, 'Take the photo again'), h('a', { class: 'btn ghost', href: '#/card' }, 'Print the card')),
+    h('div', { class: 'row stack' }, h('button', { class: 'btn primary', onclick: retry }, 'Take the photo again'), h('a', { class: 'btn ghost', href: '#/card' }, 'Print the card')),
   ];
 }
 
@@ -127,7 +136,10 @@ function about() {
     h('ul', { class: 'limits' },
       h('li', {}, h('b', {}, 'It does not test purity. '), 'A gold-plated replica that looks and weighs the same needs an appraiser’s tests.'),
       h('li', {}, h('b', {}, 'It does not tell two identical factory-made pieces apart. '), 'If two pieces have the same design and weight, it will call them the same.'),
-      h('li', {}, h('b', {}, 'Accuracy so far is measured on synthetic data only '), '(free-licence photos with simulated re-shots), not on real vault photos. See the README’s measured table.'),
+      h('li', {}, h('b', {}, 'It needs the same pose. '), 'The same bangle photographed from a different angle matched in only 1 of 50 test pairs. Lay the piece flat on the card, the same way up as at pledge.'),
+      h('li', {}, h('b', {}, 'It can miss the real piece. '), 'In our test, 13 of 50 simulated re-shots of the same bangle photo were not called Same. A miss shows as Replaced or Changed, so it goes to the appraiser.'),
+      h('li', {}, h('b', {}, 'The photo does not catch a change of tint. '), 'In our test a brass-coloured copy with the same shape matched on the photo. Only the weight catches that.'),
+      h('li', {}, h('b', {}, 'Accuracy is measured on test images only: '), 'free-licence, catalog and AI-generated pictures placed on the card in software. No phone photo of real gold has been tested yet. The numbers are in the project README.'),
       h('li', {}, h('b', {}, 'The device key is a browser key, '), 'not a hardware Keystore. It proves the record was not edited on this phone; it does not prove who held the phone.'),
       h('li', {}, h('b', {}, 'The app never decides alone. '), 'Every result goes to a human appraiser.')),
     h('p', { class: 'small' }, 'Hackathon prototype. Build ' + __BUILD__ + '.'),
@@ -138,9 +150,9 @@ function card() {
   const svg = cardSvg();
   const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   screen('Reference card',
-    h('p', {}, 'Print this card at 100% (no "fit to page"). The ruler below must measure 10 cm on paper. Place the ornament inside the box.'),
+    h('p', {}, 'Print this card at 100% (no "fit to page"). On paper the card must measure 15 cm by 10 cm, and each grid square 5 mm. Place the ornament inside the box.'),
     h('div', { class: 'cardprev' }, h('img', { src: url, alt: 'Reference card with four corner markers and a 5 mm grid' })),
-    h('div', { class: 'row' },
+    h('div', { class: 'row stack' },
       h('a', { class: 'btn primary', href: url, download: 'svarna-saboot-card.svg' }, 'Download card (SVG)'),
       h('button', { class: 'btn ghost', onclick: () => { const w = window.open(''); if (w) { w.document.write(`<title>Reference card</title><style>@page{size:A4 landscape;margin:10mm}body{margin:0}</style>${svg}`); w.document.close(); w.focus(); w.print(); } } }, 'Print')),
   );
@@ -148,8 +160,8 @@ function card() {
 
 function pledge() {
   const body = h('div');
-  screen('Pledge', h('p', {}, 'Step 1 of 2: photograph the ornament on the reference card.'), body);
-  body.append(capture(async (img) => {
+  screen('Pledge', body);
+  body.append(h('p', {}, 'Step 1 of 2: photograph the ornament on the reference card.'), capture(async (img) => {
     body.replaceChildren(busy('Finding the card and preparing the photo…'));
     let rect: { canvas: HTMLCanvasElement; cardFound: boolean };
     try { rect = (await prepare(img)).rect; } catch { body.replaceChildren(err('Could not load the matcher. Check the connection once, then it works offline.')); return; }
@@ -281,7 +293,7 @@ async function runCompare(r: PledgeRecord, now: HTMLCanvasElement, weightNowG: n
 function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>, now: HTMLCanvasElement, weightNowG: number, sigOk: boolean, demoNote?: string, fromDemo = false) {
   const names = { same: 'Same', changed: 'Changed', replaced: 'Replaced' } as const;
   const text: Record<Lang, string> = { en: explain(v, 'en', r.body.label), hi: explain(v, 'hi', r.body.label) };
-  const sayBtn = (lang: Lang, label: string) => h('button', { class: 'btn ghost', 'data-testid': 'speak-' + lang, onclick: () => { if (!speak(text[lang], lang)) alert('This browser has no speech engine.'); } }, '🔊 ' + label);
+  const sayBtn = (lang: Lang, label: string) => h('button', { class: 'btn ghost', 'data-testid': 'speak-' + lang, onclick: () => { if (!speak(text[lang], lang)) alert('This browser has no speech engine.'); } }, lbl('🔊', 'sound', label));
   const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(2);
   screen('Result',
     demoNote ? h('p', { class: 'demo-note' }, demoNote) : null,
@@ -302,9 +314,9 @@ function showVerdict(r: PledgeRecord, v: Verdict, m: ReturnType<typeof compare>,
         h('dt', {}, 'Matched keypoints (score)'), h('dd', {}, `${m.inliers} (same piece at ≥ ${CONFIG.sameMinInliers})`),
         h('dt', {}, 'Candidate matches'), h('dd', {}, String(m.goodMatches)),
         h('dt', {}, 'Area that differs'), h('dd', {}, m.changedFraction == null ? 'not aligned' : `${(m.changedFraction * 100).toFixed(1)} % (changed at ≥ ${CONFIG.changedMinFraction * 100} %)`),
-        h('dt', {}, 'Size on card'), h('dd', {}, `${m.sizeA.w}×${m.sizeA.h} mm → ${m.sizeB.w}×${m.sizeB.h} mm`))),
+        h('dt', {}, 'Size on card'), h('dd', {}, `${m.sizeA.w}×${m.sizeA.h}\u00a0mm → ${m.sizeB.w}×${m.sizeB.h}\u00a0mm`))),
     h('div', { class: 'row' },
-      fromDemo ? h('a', { class: 'btn primary', href: '#/demo' }, '↺ Try another photo') : null,
+      fromDemo ? h('a', { class: 'btn primary', href: '#/demo' }, '↺ Try another photo') : h('a', { class: 'btn primary', href: '#/rescan/' + r.body.id }, 'Scan another photo'),
       h('a', { class: 'btn ghost', href: '#/record/' + r.body.id }, 'Open the record'), h('a', { class: 'btn ghost', href: '#/' }, 'Home')),
   );
 }

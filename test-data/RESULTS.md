@@ -23,4 +23,16 @@ Matching time per pair in desktop Chromium: median 140 ms (a phone will be slowe
 Caveat: re-shots of the same source photo are an easy case (same lighting and pose of the piece itself). The look-alike
 rows are the meaningful ones. None of this is evidence about real vault photos.
 
-Note (18 Dec): the app runs at sameMinInliers **40** with ORB fastThreshold 5 (src/config.ts). This set alone has no overlap between same and different pieces, so the midpoint printed above (55) isn't used. 40 was picked across this set and the real-catalog set in test-data/ext (scripts/sweep.mjs). It leaves 9 points of margin over the closest different piece, a near-identical twin bangle at 31. Plain-bangle re-shots matched 37 of 50 (21 of 50 before the change). The live-site run (test-data/ext/live-results.json, local only) was made against the pre-patch build (threshold 24) and is not evidence for the current settings.
+Note (18 Dec, corrected in review): the app runs at sameMinInliers **40** with ORB fastThreshold 5 (src/config.ts), not at the midpoint 55 used for the table above. At 40 this set gives: same piece 48 of 48 over the threshold (46 called Same, 2 flagged Changed), different piece 0 of 260, altered piece 16 of 16 flagged Changed (the 15 + 1 above is at 55).
+
+40 was picked on this set plus the catalog set in test-data/ext (scripts/sweep.mjs), so every figure here is in-sample. What the raw files show (test-data/ext/results.json, local only):
+- Simulated re-shots of the same catalog bangle photo (9 designs, 50 pairs): 37 called Same, 1 Changed, 12 Replaced. This is the easiest case and it still misses 13 of 50. One design (KB00847) is missed on all 4 pairs.
+- The earlier figure "21 of 50 before the change" is UNVERIFIED: sweep.json now holds only the fastThreshold 5 run, so the raw rows for fastThreshold 20 are gone.
+- The same bangle in a different catalog photo (another angle): 1 of 50 called Same.
+- Lookalike and unrelated designs: 0 of 317 called Same. They all score 0, the same score as the same bangle from another angle, so this shows the matcher recognises a photo, not a piece.
+- Near-identical twin: one AI-generated image pair, two simulated re-shots, scoring 27 and 31. Genuine same-piece re-shots also score 12 to 39 in 7 of the 50 pairs, so the "9 points of margin" holds on one side only.
+- Same shape recoloured brass (AI image): 2 of 2 called Same on the photo (476 and 585 points). Only the weight catches it.
+- Altered catalog pieces (25): 10 Changed, 14 Replaced, 1 Same.
+- The card was not found in 2 of 108 generated photos that do contain it. The app would refuse those; the harness scored them anyway.
+
+test-data/ext/live-results.json no longer holds the live-site run. A later run with no server overwrote it with five connection-refused errors. The screenshots in test-data/ext/live-shots (01:32 to 01:59 on 18 Dec) are what is left of the run against the pre-patch build, and they are not evidence for the current settings.

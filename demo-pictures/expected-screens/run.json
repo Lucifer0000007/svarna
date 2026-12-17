@@ -5,7 +5,7 @@
   "weight": "12.41",
   "expected": "same",
   "got": "same",
-  "ms": 350,
+  "ms": 385,
   "details": "Matched keypoints (score) 604 (same piece at ≥ 40) Candidate matches 644 Area that differs 0.0 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60.5×58.3 mm"
  },
  {
@@ -14,7 +14,7 @@
   "weight": "12.10",
   "expected": "replaced",
   "got": "replaced",
-  "ms": 311,
+  "ms": 308,
   "details": "Matched keypoints (score) 604 (same piece at ≥ 40) Candidate matches 644 Area that differs 0.0 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60.5×58.3 mm"
  },
  {
@@ -23,7 +23,7 @@
   "weight": "12.40",
   "expected": "replaced",
   "got": "replaced",
-  "ms": 319,
+  "ms": 330,
   "details": "Matched keypoints (score) 27 (same piece at ≥ 40) Candidate matches 86 Area that differs 2.4 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60×60.8 mm"
  },
  {
@@ -32,7 +32,7 @@
   "weight": "11.20",
   "expected": "replaced",
   "got": "replaced",
-  "ms": 305,
+  "ms": 307,
   "details": "Matched keypoints (score) 30 (same piece at ≥ 40) Candidate matches 86 Area that differs 2.5 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 65×56.8 mm"
  },
  {
@@ -41,7 +41,7 @@
   "weight": "12.40",
   "expected": "changed",
   "got": "changed",
-  "ms": 313,
+  "ms": 298,
   "details": "Matched keypoints (score) 561 (same piece at ≥ 40) Candidate matches 597 Area that differs 14.2 % (changed at ≥ 3 %) Size on card 60.3×55.5 mm → 60.5×57.8 mm"
  },
  {
@@ -50,7 +50,7 @@
   "weight": "9.80",
   "expected": "same",
   "got": "same",
-  "ms": 265,
+  "ms": 264,
   "details": "Matched keypoints (score) 431 (same piece at ≥ 40) Candidate matches 455 Area that differs 0.0 % (changed at ≥ 3 %) Size on card 42.5×23.3 mm → 42.5×23.3 mm"
  },
  {
@@ -59,7 +59,7 @@
   "weight": "9.80",
   "expected": "replaced",
   "got": "replaced",
-  "ms": 182,
+  "ms": 143,
   "details": "Matched keypoints (score) 0 (same piece at ≥ 40) Candidate matches 2 Area that differs not aligned Size on card 42.5×23.3 mm → 37.8×12 mm"
  }
 ]

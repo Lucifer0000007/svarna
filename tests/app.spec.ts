@@ -22,3 +22,10 @@ test('M1: works offline after the first visit (service worker)', async ({ page, 
   await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
   await context.setOffline(false);
 });
+
+test('a file that is not a photo gets a message, not a silent failure', async ({ page }) => {
+  await page.goto('#/pledge');
+  await page.locator('input[type=file]').setInputFiles({ name: 'x.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image') });
+  await expect(page.getByText('This file could not be opened as a photo.')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Use camera/ })).toBeVisible();
+});
