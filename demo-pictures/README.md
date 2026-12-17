@@ -2,7 +2,7 @@
 
 Photos to upload during a live demo, in order. Every verdict below comes from the real app.
 `tests/demo-pictures.spec.ts` uploaded these exact files into the patched build on a Pixel 7 screen (18 Dec 2026),
-and all 10 tests passed. `expected-screens/` has a screenshot of each step, and `expected-screens/run.json` has
+and 4 demo tests passed (15 in the full pre-commit suite). `expected-screens/` has a screenshot of each step, and `expected-screens/run.json` has
 the raw numbers.
 
 Run it again with: `npm run build && npx playwright test tests/demo-pictures.spec.ts`
@@ -19,7 +19,7 @@ Files: `DEMO_BOARD.png` is the full one-page board (all steps; includes the Cara
 | 1b | Re-scan | 1b_rescan_same_piece.jpg | 12.41 | **Same** | 604 matched points, 0.0 % changed, 0.01 g is within tolerance |
 | 1b again | Re-scan | 1b_rescan_same_piece.jpg | 12.10 | **Replaced** | the photo matches, but it is 0.30 g lighter |
 | 1c | Re-scan | 1c_rescan_twin_bangle.jpg | 12.40 | **Replaced** | a near-identical second bangle: 27 points vs the 40 needed |
-| 1d | Re-scan | 1d_rescan_brass_copy.jpg | 11.20 | **Replaced** | brass-tinted copy: 30 points, and 1.20 g lighter |
+| 1d | Re-scan | 1d_rescan_brass_copy.jpg | 11.20 | **Replaced** | brass-tinted copy: the photo of this copy did not match (30 points, below the 40 needed), and it is also 1.20 g lighter; both flag it |
 | 1e | Re-scan | 1e_rescan_altered.jpg | 12.40 | **Changed** | same piece with one part painted over: 14.2 % differs, shown in red |
 
 ## 2_plain_bangle: a plain bangle (CaratLane catalog photos, internal testing only, git-ignored)
@@ -47,7 +47,10 @@ These photos are CaratLane's. Don't put them in the submitted deck or show them 
   Every flag goes to the appraiser.
 - Don't say it recognises a piece from any angle. The same bangle shot from a different angle was matched in only 1 of
   50 catalog pairs. Pledge and re-scan need the piece lying flat on the card, the same way up.
-- Don't say the photo alone catches a brass copy. A same-shape copy that is only tinted still reads as Same on the
-  photo. The weight check is what catches it (step 1d).
+- Don't say the photo alone catches a tinted copy. In the Gemini recoloured pair (476-585 points, test-data/ext/RESULTS.md)
+  a same-shape copy differing only in tint read as Same on the photo, so tint alone is caught only by weight. That is a
+  different image from step 1d's brass copy, whose photo did not match (30 points) and which weight also flags.
+- The 40 threshold was chosen on these same test images (in-sample). The margin over a near-identical twin rests on 2-3
+  pairs, and real phone photos of real gold may score lower.
 - All of these are studio or AI images placed on the card in software, not phone photos of real gold. The real test is
   still 5 or 6 cheap bangles photographed on the printed card.

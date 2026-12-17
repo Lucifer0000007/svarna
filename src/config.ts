@@ -15,7 +15,7 @@ export const CONFIG = {
   /** Share of the ornament's area that differs after alignment, at or above this: "Changed". Set from the M3 table. */
   changedMinFraction: 0.03,
   /** ORB corner threshold (OpenCV default 20). 5 finds corners on smooth, plain gold: plain-bangle re-shots matched
-   * 21/50 at 20 and 39/50 at 5 (sweep 18 Dec), with no different piece scoring above 31. */
+   * 21/50 at 20 and 37/50 called Same at threshold 40 (sweep 18 Dec), with no different piece scoring above 31. */
   orbFastThreshold: 5,
   /** Contrast boost before ORB (CLAHE clip limit; 0 = off). */
   claheClip: 0,

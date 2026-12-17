@@ -249,7 +249,8 @@ async function rescan(id: string) {
   screen('Re-scan: ' + r.body.label, h('p', {}, 'Photograph the piece on the reference card, as at pledge.'), body);
   body.append(capture(async (img) => {
     body.replaceChildren(busy('Preparing the photo…'));
-    const { rect } = await prepare(img);
+    let rect: { canvas: HTMLCanvasElement; cardFound: boolean };
+    try { rect = (await prepare(img)).rect; } catch { body.replaceChildren(err('Could not load the matcher. Check the connection once, then it works offline.')); return; }
     if (!rect.cardFound) { body.replaceChildren(...noCard(rect.canvas, () => rescan(id))); return; }
     const weight = h('input', { id: 'weight', type: 'number', step: '0.01', min: '0', inputmode: 'decimal', required: true }) as HTMLInputElement;
     const form = h('form', { class: 'form' }, h('label', { for: 'weight' }, 'Weight now (g)'), weight, h('button', { class: 'btn primary', type: 'submit' }, 'Compare with the record'));

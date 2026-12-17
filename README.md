@@ -47,7 +47,7 @@ Data: 16 free-licence Commons photos (test-data/CREDITS.md), each placed on the 
 (**synthetic, not real vault photos**). Pieces: 16; photos: 80; pairs: 324.
 Card found in 80 of 80 photos.
 
-Same piece vs different piece (score = RANSAC inliers, threshold **24**):
+Same piece vs different piece (score = RANSAC inliers, threshold **40**, ORB fastThreshold 5; see the 18 Dec note in test-data/RESULTS.md):
 
 | truth \ predicted | same | different | N |
 |---|---|---|---|
@@ -68,7 +68,7 @@ rows are the meaningful ones. None of this is evidence about real vault photos.
 What this does and does not show:
 - **All of it is synthetic.** 16 Commons photos, each pasted on a rendered card and "re-photographed" by a simulator.
   No real vault photo, real phone camera or real jewellery was used.
-- The thresholds (24 inliers, 3 % changed area) were chosen on this same data, so these are in-sample numbers.
+- The thresholds (40 inliers with ORB fastThreshold 5, 3 % changed area; see the 18 Dec note in test-data/RESULTS.md) were chosen on this same data, so these are in-sample numbers.
 - "Look-alike" pairs here are two *different photos* of two similar pieces, so their surfaces, lighting and pose differ
   and they score 0 inliers. Same-piece pairs score 72 or more, so the gap is wide on this data; it will not be on real photos.
 - Change detection is the weak part: 4 of 48 unaltered re-shots were flagged Changed (strong lighting changes), so on
