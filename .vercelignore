@@ -6,3 +6,7 @@ playwright-report/
 dist/
 node_modules/
 public/vendor/
+demo-pictures/
+.tmp/
+tests/
+scripts/sweep.mjs
