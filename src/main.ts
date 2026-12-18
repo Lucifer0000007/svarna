@@ -158,6 +158,8 @@ function card() {
     h('div', { class: 'row stack' },
       h('a', { class: 'btn primary', href: url, download: 'svarna-saboot-card.svg' }, 'Download card (SVG)'),
       h('button', { class: 'btn ghost', onclick: () => { const w = window.open(''); if (w) { w.document.write(`<title>Reference card</title><style>@page{size:A4 landscape;margin:10mm}body{margin:0}</style>${svg}`); w.document.close(); w.focus(); w.print(); } } }, 'Print')),
+    h('img', { class: 'guide-img', src: './card/card-guide.png', alt: 'How to use the reference card: print at 100%, lay the ornament flat in the grid, photograph from straight above with all four corner squares in view', loading: 'lazy' }),
+    h('a', { class: 'btn ghost', href: './card/svarna-saboot-card-A4.pdf', download: 'svarna-saboot-card-A4.pdf' }, 'Download A4 PDF (print at 100%)'),
   );
 }
 

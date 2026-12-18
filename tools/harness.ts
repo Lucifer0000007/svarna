@@ -9,12 +9,12 @@ import { compare } from '../src/match';
 
 const PPM = 8; // print resolution of the synthetic card (px per mm)
 
-function rng(seed: number) {
+export function rng(seed: number) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((res, rej) => {
     const i = new Image();
     i.onload = () => res(i);
@@ -34,7 +34,7 @@ async function printedCard(): Promise<HTMLCanvasElement> {
 }
 
 /** Cut the piece out of its photo: the Commons photos have plain backgrounds, so keep pixels far from the border colour. */
-function cutout(img: HTMLImageElement): HTMLCanvasElement {
+export function cutout(img: HTMLImageElement): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = img.naturalWidth;
   c.height = img.naturalHeight;
@@ -56,7 +56,7 @@ function cutout(img: HTMLImageElement): HTMLCanvasElement {
 }
 
 /** Keep only the main piece(s): drop alpha blobs smaller than 15 % of the largest (reflections, specks of background). */
-async function keepMain(c: HTMLCanvasElement): Promise<HTMLCanvasElement> {
+export async function keepMain(c: HTMLCanvasElement): Promise<HTMLCanvasElement> {
   const cv = await loadCv('/vendor/opencv.js');
   const m = cv.imread(c);
   const ch = new cv.MatVector();

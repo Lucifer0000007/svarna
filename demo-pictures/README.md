@@ -62,6 +62,7 @@ The expected verdicts are listed in `public/samples/samples.json` and checked by
 folder with `scripts/make-samples.py`. Only these images are published: nothing from `2_plain_bangle` or `test-data/ext`.
 
 ## Other files
+- `CARD_GUIDE.png` (1600x2400; `CARD_GUIDE_small.png` is the 800 px copy for phones): one-page picture guide to the reference card for vault staff and judges. Covers print, place, shoot and the do/don't photos.
 - `0_print_this_reference_card.svg`: print it at 100 % (no "fit to page"). It must measure 15 cm by 10 cm on paper. A
   live demo with the phone camera needs the printed card.
 - `slides/`: the Gemini "which one is the replica?" question slide and its reveal. The reveal shows a brass tint on the

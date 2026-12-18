@@ -46,29 +46,28 @@ function squareish(cv: CV, c: CV, minArea: number) {
   return aspect > 0.5 && aspect < 2 ? cv.contourArea(c) : 0;
 }
 
-/** Centres of the four corner markers in image pixels, ordered TL, TR, BR, BL; null when fewer than four are found. */
-export function findMarkers(cv: CV, src: CV): { x: number; y: number }[] | null {
-  const gray = new cv.Mat();
-  cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
-  const bin = new cv.Mat();
-  const block = (Math.max(31, Math.round(Math.min(src.cols, src.rows) / 12)) | 1);
-  cv.adaptiveThreshold(gray, bin, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY_INV, block, 12);
+type Pt = { x: number; y: number };
+
+/** Marker candidates in a binary image (dark = 255): a black square holding a white square that holds a black dot. */
+function markerCandidates(cv: CV, bin: CV): (Pt & { area: number })[] {
   const contours = new cv.MatVector();
   const hier = new cv.Mat();
   cv.findContours(bin, contours, hier, cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE);
-  const minArea = (src.cols * src.rows) / 6000;
-  const found: { x: number; y: number; area: number }[] = [];
+  const minArea = (bin.cols * bin.rows) / 6000;
+  const found: (Pt & { area: number })[] = [];
   const h = hier.data32S;
   for (let i = 0; i < contours.size(); i++) {
-    const outer = contours.get(i);
-    const area = squareish(cv, outer, minArea);
     const child = h[i * 4 + 2];
-    if (area && child >= 0) {
+    if (child < 0) continue;
+    const outer = contours.get(i);
+    // cheap area test first: sensor noise makes tens of thousands of tiny contours, and approxPolyDP on each is slow
+    const area = cv.contourArea(outer) < minArea * 0.8 ? 0 : squareish(cv, outer, minArea);
+    if (area && h[child * 4 + 2] >= 0) {
       const inner = contours.get(child);
       const ia = squareish(cv, inner, minArea / 8);
       const ratio = ia / area;
       // the white square is 7/12 of the marker's side (ratio ~0.34) and holds the black dot
-      if (ia && ratio > 0.15 && ratio < 0.6 && h[child * 4 + 2] >= 0) {
+      if (ia && ratio > 0.15 && ratio < 0.6) {
         const mo = cv.moments(outer);
         found.push({ x: mo.m10 / mo.m00, y: mo.m01 / mo.m00, area });
       }
@@ -76,7 +75,12 @@ export function findMarkers(cv: CV, src: CV): { x: number; y: number }[] | null 
     }
     outer.delete();
   }
-  gray.delete(); bin.delete(); contours.delete(); hier.delete();
+  contours.delete(); hier.delete();
+  return found;
+}
+
+/** The four markers out of the candidates, ordered clockwise from the corner that starts a long edge; null if they do not form a card. */
+function pickFour(found: (Pt & { area: number })[]): Pt[] | null {
   if (found.length < 4) return null;
   // keep the four largest of similar size (a nested duplicate is dropped by distance)
   found.sort((a, b) => b.area - a.area);
@@ -86,18 +90,110 @@ export function findMarkers(cv: CV, src: CV): { x: number; y: number }[] | null 
     if (pick.length === 4) break;
   }
   if (pick.length < 4 || pick[3].area < pick[0].area / 6) return null;
-  const tl = pick.reduce((a, b) => (b.x + b.y < a.x + a.y ? b : a));
-  const br = pick.reduce((a, b) => (b.x + b.y > a.x + a.y ? b : a));
-  const rest = pick.filter((p) => p !== tl && p !== br);
-  if (rest.length !== 2) return null;
-  const [tr, bl] = rest[0].x - rest[0].y > rest[1].x - rest[1].y ? [rest[0], rest[1]] : [rest[1], rest[0]];
+  // Order by angle round the centre (clockwise on screen). The old rule "smallest x+y is top-left" mixed up the corners of a
+  // card turned about 45 degrees (rotated 45 deg: 0 inliers against its own pledge, 18 Dec card stress test).
+  const cx = pick.reduce((a, p) => a + p.x, 0) / 4;
+  const cy = pick.reduce((a, p) => a + p.y, 0) / 4;
+  let q: Pt[] = pick.map(({ x, y }) => ({ x, y })).sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+  // four markers of a card form a convex quadrilateral; anything else is clutter
+  const cross = (a: Pt, b: Pt, c: Pt) => (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+  const signs = q.map((_, k) => Math.sign(cross(q[k], q[(k + 1) % 4], q[(k + 2) % 4])));
+  if (!signs.every((s) => s === signs[0] && s !== 0)) return null;
   // The card is wider than tall (marker centres 138 x 88 mm apart). If the "top" edge is the short one, the photo was
   // taken with the phone turned a quarter (portrait), and mapping it as it stands stretches the piece: the same bangle
   // then scored 14 and 0 points against its own pledge (18 Dec probe). Turn the order so the long edge is the top again.
-  // Which long edge ends up on top (a half turn) does not matter: the matcher is rotation-invariant (612 points at 180°).
-  const d = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.hypot(p.x - q.x, p.y - q.y);
-  if (d(tl, tr) + d(bl, br) < d(tr, br) + d(tl, bl)) return [bl, tl, tr, br];
-  return [tl, tr, br, bl];
+  // Which long edge ends up on top (a half turn) does not matter: the matcher is rotation-invariant (612 points at 180 deg).
+  const d = (p: Pt, r: Pt) => Math.hypot(p.x - r.x, p.y - r.y);
+  if (d(q[0], q[1]) + d(q[2], q[3]) < d(q[1], q[2]) + d(q[3], q[0])) q = [q[1], q[2], q[3], q[0]];
+  return q;
+}
+
+/** Binary "dark" images to search, most trusted first. Pass 0 is the original rule; the others only run when it finds no card. */
+function binarise(cv: CV, gray: CV, pass: number): CV {
+  const bin = new cv.Mat();
+  const m = Math.min(gray.cols, gray.rows);
+  const block = (Math.max(31, Math.round(m / 12)) | 1);
+  if (pass === 0) {
+    cv.adaptiveThreshold(gray, bin, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY_INV, block, 12);
+    return bin;
+  }
+  const sm = new cv.Mat();
+  const sigma = (pass === 3 ? 2 : 1) * Math.max(1, m / 800);
+  cv.GaussianBlur(gray, sm, new cv.Size(0, 0), sigma);
+  if (pass === 1) cv.adaptiveThreshold(sm, bin, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY_INV, block, 6);
+  else if (pass === 3) cv.adaptiveThreshold(sm, bin, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY_INV, block, 3);
+  else {
+    // pass 2: divide by the local brightness (dim light, a shadow or a bright patch across the card), then cut at 55 %
+    const bg = new cv.Mat();
+    const flat = new cv.Mat();
+    // the brightness map is smooth, so it is made on a 1/8 size copy (a sigma of m/8 on the full image takes 20 s)
+    const small = new cv.Mat();
+    cv.resize(gray, small, new cv.Size(Math.max(1, gray.cols >> 3), Math.max(1, gray.rows >> 3)), 0, 0, cv.INTER_AREA);
+    cv.GaussianBlur(small, small, new cv.Size(0, 0), m / 64);
+    cv.resize(small, bg, new cv.Size(gray.cols, gray.rows), 0, 0, cv.INTER_LINEAR);
+    small.delete();
+    cv.divide(sm, bg, flat, 160, cv.CV_8U);
+    cv.threshold(flat, bin, 88, 255, cv.THRESH_BINARY_INV);
+    bg.delete(); flat.delete();
+  }
+  sm.delete();
+  return bin;
+}
+const PASSES = 4;
+
+/** Centres of the four corner markers in image pixels, ordered clockwise starting a long edge; null when no card is found. */
+export function findMarkers(cv: CV, src: CV): Pt[] | null {
+  const gray0 = new cv.Mat();
+  cv.cvtColor(src, gray0, cv.COLOR_RGBA2GRAY);
+  // search at most 2000 px on the long side: a 12 MP phone photo is 4x slower for no gain, and noise is averaged out
+  const f = Math.max(src.cols, src.rows) > 2000 ? 2000 / Math.max(src.cols, src.rows) : 1;
+  let gray = gray0;
+  if (f < 1) { gray = new cv.Mat(); cv.resize(gray0, gray, new cv.Size(Math.round(src.cols * f), Math.round(src.rows * f)), 0, 0, cv.INTER_AREA); }
+  let pts: Pt[] | null = null;
+  for (let pass = 0; pass < PASSES && !pts; pass++) {
+    const bin = binarise(cv, gray, pass);
+    pts = pickFour(markerCandidates(cv, bin));
+    bin.delete();
+  }
+  if (gray !== gray0) gray.delete();
+  gray0.delete();
+  return pts && pts.map((p) => ({ x: p.x / f, y: p.y / f }));
+}
+
+/** Paper white as the camera saw it: the white ring of each marker (2.5 mm from its centre). The middle two of the four readings
+ * are averaged, so one marker lost to a shadow or glare does not matter. Returns per-channel gains that (a) remove a colour cast of
+ * the light (warm or cool: channels pulled to their mean, brightness kept) and (b) lift a dark photo (paper below 150 of 255) to 190.
+ * A photo with neutral paper of normal brightness gets [1, 1, 1]: the ornament thresholds in match.ts were tuned on those. */
+function paperGain(cv: CV, src: CV, pts: Pt[]): number[] {
+  const i = markerInset;
+  const mm = [i, i, wMm - i, i, wMm - i, hMm - i, i, hMm - i];
+  const a = cv.matFromArray(4, 1, cv.CV_32FC2, mm);
+  const b = cv.matFromArray(4, 1, cv.CV_32FC2, pts.flatMap((p) => [p.x, p.y]));
+  const M = cv.getPerspectiveTransform(a, b);
+  const T = Array.from(M.data64F as Float64Array);
+  a.delete(); b.delete(); M.delete();
+  const px = src.data as Uint8Array;
+  const reads: number[][] = [];
+  for (let k = 0; k < 4; k++) {
+    const per: number[][] = [[], [], []];
+    for (const [dx, dy] of [[2.5, 0], [-2.5, 0], [0, 2.5], [0, -2.5], [2.5, 2.5], [-2.5, 2.5], [2.5, -2.5], [-2.5, -2.5]]) {
+      const X = mm[k * 2] + dx, Y = mm[k * 2 + 1] + dy;
+      const w = T[6] * X + T[7] * Y + T[8];
+      const u = Math.round((T[0] * X + T[1] * Y + T[2]) / w), v = Math.round((T[3] * X + T[4] * Y + T[5]) / w);
+      if (u < 1 || v < 1 || u >= src.cols - 1 || v >= src.rows - 1) continue;
+      for (let c = 0; c < 3; c++) { let s = 0; for (let yy = -1; yy <= 1; yy++) for (let xx = -1; xx <= 1; xx++) s += px[((v + yy) * src.cols + u + xx) * 4 + c]; per[c].push(s / 9); }
+    }
+    if (per[0].length >= 4) reads.push(per.map((r) => r.sort((p, q) => p - q)[r.length >> 1]));
+  }
+  if (reads.length < 3) return [1, 1, 1];
+  const paper = [0, 1, 2].map((c) => {
+    const v = reads.map((r) => r[c]).sort((p, q) => p - q);
+    return Math.max(1, reads.length === 4 ? (v[1] + v[2]) / 2 : v[1]);
+  });
+  const L = (paper[0] + paper[1] + paper[2]) / 3;
+  const cast = Math.max(...paper) / Math.min(...paper) >= 1.12;
+  const lift = L < 150 ? 190 / L : 1;
+  return paper.map((p) => Math.min(4, Math.max(0.5, (cast ? L / p : 1) * lift)));
 }
 
 /** Crop and rescale a photo to the card's ornament area. Falls back to the whole photo when no card is found. */
@@ -119,6 +215,14 @@ export function rectify(cv: CV, input: HTMLCanvasElement | HTMLImageElement): Re
     cv.warpPerspective(src, dst, M, new cv.Size(outW, outH), cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255, 255, 255, 255));
     from.delete(); toM.delete(); M.delete();
     cardFound = true;
+    // Lighting: take out a warm/cool cast and lift a dark photo, judged on the paper's white, so the same piece looks
+    // alike in the pledge and in the re-scan. Normal light on neutral paper is left untouched (paperGain returns 1).
+    const g = paperGain(cv, src, pts);
+    if (g.some((v) => v !== 1)) {
+      const px = dst.data as Uint8Array;
+      const d = new Uint8ClampedArray(px.buffer, px.byteOffset, dst.cols * dst.rows * 4);
+      for (let p = 0; p < d.length; p += 4) { d[p] *= g[0]; d[p + 1] *= g[1]; d[p + 2] *= g[2]; }
+    }
   } else {
     // no card: letterbox the whole photo into the area so matching still works (size check is then switched off)
     const s = Math.min(outW / src.cols, outH / src.rows);

@@ -166,6 +166,7 @@ details[open] { padding-bottom: var(--s3); }
 .debug .btn { margin: var(--s2) var(--s2) 0 0; }
 .qr img { max-width: 260px; margin: var(--s3) auto; display: block; border: 1px solid var(--rule); border-radius: 8px; }
 .cardprev img { width: 100%; border-radius: 8px; border: 1px solid var(--rule); background: #fff; }
+.guide-img { width: 100%; height: auto; display: block; margin-top: 1rem; border: 1px solid currentColor; }
 .limits { padding-left: 1.1rem; }
 .limits li { margin-bottom: var(--s3); }
 
