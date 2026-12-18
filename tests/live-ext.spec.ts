@@ -82,14 +82,13 @@ test('A: GEM group', async ({ page }) => {
   try {
         await page.goto(url);
     await page.getByRole('link', { name: 'Re-scan this piece' }).click();
-    await page.locator('input[type=file]').setInputFiles(src + 'GEM_left.jpg');
-    await page.getByLabel('Weight now (g)').fill('12.40');
     const t0 = Date.now();
-    await page.getByRole('button', { name: 'Compare with the record' }).click();
-    await page.waitForTimeout(20_000);
+    await page.locator('input[type=file]').setInputFiles(src + 'GEM_left.jpg');
+    // since 18 Dec a re-scan photo without the card is refused (no compare button)
+    await page.getByTestId('no-card').waitFor({ timeout: 60_000 });
     r2.ms = Date.now() - t0;
-    const v = page.getByTestId('verdict');
-    r2.verdict = (await v.count()) ? await v.getAttribute('data-verdict') : 'no-verdict';
+    r2.verdict = (await page.getByRole('button', { name: 'Compare with the record' }).count()) ? 'compare-offered' : 'refused';
+    expect.soft(r2.verdict).toBe('refused');
     r2.pageText = (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 2000);
   } catch (e: any) { r2.error = String(e.message).slice(0, 400); r2.verdict = 'error'; }
   r2.screenshot = await snap(page, 'C2');
