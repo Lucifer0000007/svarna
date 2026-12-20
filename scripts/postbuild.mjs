@@ -1,6 +1,5 @@
-// Writes dist/sw.js: a cache-first worker that precaches every built file, adapted from saboot-clean scripts/sw.mjs.
-// Change for this host: the app is served from an S3 REST URL, which has no default document, so the worker precaches
-// and answers navigations with ./index.html (never './').
+// Writes dist/sw.js: a cache-first worker that precaches every built file, so the app works offline after the first visit.
+// The worker precaches and answers navigations with ./index.html (never './'), so it also works on hosts with no default document.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';

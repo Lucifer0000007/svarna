@@ -1,7 +1,7 @@
 // Builds the demo boards in demo-pictures/ from the photos and expected-screens/run.json, so the captions cannot drift
 // from what the app measured. Run after tests/demo-pictures.spec.ts:  node scripts/make-board.mjs
 //   DEMO_BOARD_carved_only.png  steps 1 and 3 (our own AI images; fine for public material)
-//   DEMO_BOARD.png              adds step 2 (CaratLane catalog photos; internal only, git-ignored)
+//   DEMO_BOARD.png              adds step 2 (third-party catalogue photos; needs a local 2_plain_bangle/ folder, git-ignored)
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -71,7 +71,7 @@ footer{margin-top:56px;border-top:1.5px solid #15120c;padding-top:14px;color:#5d
 <h2><b>1</b> Carved bangle</h2>
 <p class="note">AI-generated images placed on a drawn card in software. Not phone photos of real gold. Fine to show.</p>
 <div class="grid">${carved.map(cell).join('')}</div>
-${withPlain ? `<h2><b>2</b> Plain bangle</h2><p class="note">CaratLane catalog photos. Internal testing only.</p><div class="grid">${plain.map(cell).join('')}</div>` : ''}
+${withPlain ? `<h2><b>2</b> Plain bangle</h2><p class="note">Third-party catalogue photos. Local testing only.</p><div class="grid">${plain.map(cell).join('')}</div>` : ''}
 <h2><b>3</b> No reference card</h2>
 <p class="note">The photo is refused before anything is signed or compared.</p>
 <div class="grid">${cell(none)}
@@ -85,7 +85,7 @@ ${withPlain ? `<h2><b>2</b> Plain bangle</h2><p class="note">CaratLane catalog p
 <li>That it recognises a piece from any angle. Lay it flat on the card, the same way up as at pledge.</li>
 <li>That it was tested on real gold. These are AI and studio images.</li>
 </ul></section></div>
-${withPlain ? '<footer>2_plain_bangle photos are CaratLane\'s. Internal testing only; do not publish this board.</footer>' : ''}`;
+${withPlain ? '<footer>2_plain_bangle photos are third-party catalogue photos. Local testing only; do not publish this board.</footer>' : ''}`;
 
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });

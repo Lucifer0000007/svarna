@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
 // Runs the live-demo script with the photos in demo-pictures/ and saves what each step should look like to
 // demo-pictures/expected-screens/. Every verdict asserted here is what the README tells the presenter to expect.
@@ -51,6 +51,7 @@ test('demo 1: carved bangle (pledge, same, weight swap, twin, brass copy, altere
 });
 
 test('demo 2: plain bangle (pledge, same, lookalike)', async ({ page }) => {
+  test.skip(!existsSync(D + '2_plain_bangle/2a_pledge.jpg'), 'needs the local 2_plain_bangle/ catalogue photos (not in the repo)');
   const rec = await pledge(page, '2_plain_bangle/2a_pledge.jpg', 'Plain perforated bangle', '9.80', '2a_pledged_record.png');
   await rescan(page, rec, '2_plain_bangle/2b_rescan_same_piece.jpg', '9.80', 'same', '2b_same.png');
   await rescan(page, rec, '2_plain_bangle/2c_rescan_lookalike.jpg', '9.80', 'replaced', '2c_lookalike.png');

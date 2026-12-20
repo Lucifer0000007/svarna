@@ -1,10 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// One worker, Chromium only: this laptop has little free RAM and parallel browsers crash (vault note, Nov 2026).
+// One worker, Chromium only: this laptop has little free RAM and parallel browsers crash.
 export default defineConfig({
   testDir: 'tests',
-  // live-ext hits the deployed site and depends on what is live; run it on purpose: BASE_URL=... npx playwright test tests/live-ext.spec.ts
-  testIgnore: process.env.BASE_URL ? [] : ['**/live-ext.spec.ts'],
+  // live-ext needs third-party catalogue photos in test-data/ext/ that are not in the repo, so it only runs on purpose:
+  //   EXT_DATA=1 BASE_URL=https://svarna-saboot.vercel.app npx playwright test tests/live-ext.spec.ts
+  testIgnore: process.env.EXT_DATA === '1' ? [] : ['**/live-ext.spec.ts'],
   workers: 1,
   timeout: 120_000,
   reporter: 'list',

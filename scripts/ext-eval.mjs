@@ -1,6 +1,7 @@
-// Real-image check (18 Dec): CaratLane catalog photos + Gemini lookalikes, placed on the card by the app's own
-// generator (tools/harness.ts genPiece) and scored by the app's own rectify() + compare(). Images in test-data/ext/
-// are third-party (CaratLane) or AI-generated and are git-ignored. Output: test-data/ext/results.json + RESULTS.md.
+// Real-image check (18 Dec): catalogue photos + Gemini lookalikes, placed on the card by the app's own generator
+// (tools/harness.ts genPiece) and scored by the app's own rectify() + compare().
+// NEEDS a local test-data/ext/ folder (third-party catalogue photos and AI images; NOT in this repo). Without it the
+// script cannot run. Output: test-data/ext/results.json.
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
-// Served from an S3 REST URL (https://<bucket>.s3.<region>.amazonaws.com/index.html): every URL must be relative and the
-// app never relies on path rewrites, so routing is hash-based and the worker serves ./index.html for navigations.
+// Every URL is relative (base './') and the app never relies on path rewrites, so it can be served from any static
+// host or sub-path. Routing is hash-based and the service worker answers navigations with ./index.html.
 export default defineConfig(({ command }) => ({
   base: './',
   define: { __BUILD__: JSON.stringify(command === 'build' ? new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : 'dev') },

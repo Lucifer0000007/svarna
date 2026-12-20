@@ -1,4 +1,4 @@
-// Device key signing (WebCrypto ECDSA P-256), adapted from saboot-clean src/k/payload.ts. The private key is generated
+// Device key signing (WebCrypto ECDSA P-256). The private key is generated
 // non-extractable and kept in IndexedDB: it signs on this device and cannot be copied out. This is a browser "device key",
 // not Android's hardware Keystore (that is the native version, later).
 import { getKey, putKey, type PledgeBody, type PledgeRecord } from './store';

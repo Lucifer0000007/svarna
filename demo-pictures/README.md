@@ -1,8 +1,8 @@
 # Demo pictures
 
 Photos to upload during a live demo, in order. `tests/demo-pictures.spec.ts` uploads these exact files into a local
-build on a Pixel 7 screen and checks every verdict in the tables below. `expected-screens/` has a screenshot of each
-step and `expected-screens/run.json` has the raw numbers (last run 18 Dec 2026).
+build on a Pixel 7 screen and checks every verdict in the tables below. The test saves a screenshot of each
+step into `expected-screens/` (PNGs are git-ignored; they are regenerated) and the raw numbers in `expected-screens/run.json` (last run 18 Dec 2026).
 
 Run it again with: `npm run build && npx playwright test tests/demo-pictures.spec.ts`
 
@@ -17,7 +17,7 @@ What these pictures are: AI-generated or catalog images pasted onto a drawn card
 photo, and the pasted square around the bangle is visible. Say so if a judge asks.
 
 Boards: `DEMO_BOARD_carved_only.png` has steps 1 and 3 only and is safe for public material. `DEMO_BOARD.png` also has
-step 2 with the CaratLane photos; it is for internal use and is git-ignored. Both are built by `node scripts/make-board.mjs`,
+step 2 with third-party catalogue photos; it needs a local `2_plain_bangle/` folder that is not in this repo. Both are built by `node scripts/make-board.mjs`,
 which reads the numbers from `expected-screens/run.json`, so run it after the test above.
 
 ## 1_carved_bangle: the main story (our own AI-generated images, safe to show)
@@ -35,7 +35,7 @@ About 1d: the photo fails to match because it shows the second bangle, as in 1c.
 we recoloured the same bangle brass and kept its shape, the photo matched (476 and 585 points, test-data/ext/RESULTS.md)
 and the app would have said Same at an equal weight. Present 1d as a weight catch.
 
-## 2_plain_bangle: a perforated bangle (CaratLane catalog photos, internal testing only, git-ignored)
+## 2_plain_bangle: a perforated bangle (third-party catalogue photos, local testing only, not in this repo)
 
 | step | where | file | weight | app says |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ and the app would have said Same at an equal weight. Present 1d as a weight catc
 | 2b | Re-scan | 2b_rescan_same_piece.jpg | 9.80 | **Same** (431 points) |
 | 2c | Re-scan | 2c_rescan_lookalike.jpg | 9.80 | **Replaced** (a different bangle with a similar pattern, 0 points) |
 
-These photos are CaratLane's. Don't put them in the submitted deck or show them publicly unless you credit them.
+These photos belong to their catalogue owner and are not published here.
 
 ## 3_no_card
 
@@ -65,9 +65,6 @@ folder with `scripts/make-samples.py`. Only these images are published: nothing 
 - `CARD_GUIDE.png` (1600x2400; `CARD_GUIDE_small.png` is the 800 px copy for phones): one-page picture guide to the reference card for vault staff and judges. Covers print, place, shoot and the do/don't photos.
 - `0_print_this_reference_card.svg`: print it at 100 % (no "fit to page"). It must measure 15 cm by 10 cm on paper. A
   live demo with the phone camera needs the printed card.
-- `slides/`: the Gemini "which one is the replica?" question slide and its reveal. The reveal shows a brass tint on the
-  same shape, which the photo check alone calls Same. Use the pair only to make the weight point. The two catalog comparison sheets
-  are CaratLane photos, for internal use only, and are git-ignored.
 
 ## What to say, and what not to claim
 - Say: a swap that looks right by eye still fails on weight, a photo without the card is refused, and every flag goes
